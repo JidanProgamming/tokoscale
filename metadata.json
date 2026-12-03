@@ -1,0 +1,6 @@
+{
+  "name": "TokoScale — UMKM Finance & Profit AI",
+  "description": "Aplikasi manajemen keuangan bisnis, kalkulator HPP, penentuan harga jual, pencatatan hutang piutang, dan asisten keuangan AI untuk UMKM Indonesia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

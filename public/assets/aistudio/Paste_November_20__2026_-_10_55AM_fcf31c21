@@ -1,0 +1,2420 @@
+# PRODUCT REQUIREMENTS DOCUMENT (PRD)
+
+# UMKM FINANCE & PROFIT AI
+
+### AI-Powered Financial Management, Cost Calculation & Business Analytics for Indonesian MSMEs
+
+**Product Name:** 
+**Product Type:** Web Application / SaaS
+**Target Market:** UMKM Indonesia, bisnis rumahan, toko retail, usaha kuliner, reseller, online seller, jasa, dan bisnis kecil
+**Primary Language:** Bahasa Indonesia
+**Currency:** IDR (Rupiah)
+**Timezone:** Asia/Jakarta (WIB)
+**Platform:** Responsive Web Application
+**Design Direction:** Premium SaaS, modern, minimalis, profesional, intuitif, clean, dan user-friendly
+
+---
+
+# 1. PRODUCT OVERVIEW
+
+## 1.1 Tentang Produk
+
+UMKM Finance & Profit AI merupakan aplikasi manajemen keuangan berbasis web yang dirancang untuk membantu pemilik UMKM mengelola keuangan bisnis tanpa harus memahami akuntansi secara mendalam.
+
+Aplikasi menggabungkan pencatatan transaksi, kalkulasi Harga Pokok Penjualan (HPP), perhitungan harga jual, pengelolaan hutang dan piutang, analisis keuntungan, visualisasi data, serta AI Financial Assistant dalam satu platform.
+
+Aplikasi harus memberikan pengalaman yang sederhana bagi pengguna yang selama ini hanya mencatat transaksi menggunakan buku, kalkulator, WhatsApp, atau spreadsheet.
+
+Fokus utama produk:
+
+- Mempermudah pencatatan keuangan bisnis.
+- Membantu mengetahui keuntungan yang sebenarnya.
+- Memahami biaya operasional.
+- Menghitung HPP produk secara otomatis.
+- Menentukan harga jual yang lebih terukur.
+- Memantau arus kas.
+- Mengetahui performa produk.
+- Memberikan insight bisnis berdasarkan data aktual.
+- Membantu pemilik bisnis mengambil keputusan keuangan.
+
+## 1.2 Problem Statement
+
+Banyak pemilik UMKM menghadapi masalah seperti:
+
+1. Tidak mengetahui keuntungan bersih bisnis.
+2. Mencampur uang pribadi dan uang usaha.
+3. Tidak mencatat pengeluaran secara teratur.
+4. Kesulitan menghitung HPP produk.
+5. Menentukan harga jual hanya berdasarkan perkiraan.
+6. Tidak mengetahui produk paling menguntungkan.
+7. Tidak mengetahui apakah bisnis sedang mengalami peningkatan atau penurunan.
+8. Kesulitan mengelola hutang dan piutang.
+9. Tidak memiliki laporan keuangan yang mudah dipahami.
+10. Tidak mengetahui cara menganalisis data keuangan.
+11. Tidak memiliki waktu untuk membuat laporan manual.
+12. Kesulitan memahami istilah keuangan atau akuntansi.
+
+## 1.3 Product Goals
+
+Aplikasi harus memungkinkan pengguna untuk:
+
+- Menambahkan transaksi dalam waktu kurang dari 10 detik untuk transaksi sederhana.
+- Mengetahui omzet, biaya, laba, dan saldo secara cepat.
+- Menghitung HPP dengan mudah.
+- Mengelola produk dan harga jual.
+- Melihat laporan keuangan berdasarkan rentang waktu.
+- Memahami kondisi bisnis menggunakan visualisasi.
+- Bertanya kepada AI tentang kondisi bisnis menggunakan bahasa natural.
+- Mengunggah nota dan mengubahnya menjadi draft transaksi.
+
+## 1.4 Value Proposition
+
+"Keuangan bisnis tidak harus rumit. Catat transaksi, pahami keuntungan, dan biarkan AI membantu kamu mengambil keputusan."
+
+---
+
+# 2. TARGET USER
+
+## 2.1 Primary Users
+
+### A. Pemilik UMKM Kuliner
+
+Contoh:
+
+- Warung makan.
+- Kedai kopi.
+- Usaha minuman.
+- Bakery.
+- Catering.
+- Makanan ringan.
+- Frozen food.
+
+Kebutuhan:
+
+- Menghitung HPP setiap menu.
+- Mengetahui keuntungan setiap produk.
+- Menghitung biaya bahan baku.
+- Mengelola pengeluaran.
+- Menentukan harga jual.
+
+### B. Online Seller
+
+Contoh:
+
+- Shopee seller.
+- Tokopedia seller.
+- TikTok Shop seller.
+- Instagram seller.
+
+Kebutuhan:
+
+- Menghitung keuntungan setelah biaya.
+- Mengelola biaya pengiriman dan platform.
+- Menghitung margin produk.
+- Mengetahui produk terlaris.
+
+### C. Reseller dan Dropshipper
+
+Kebutuhan:
+
+- Mencatat modal pembelian.
+- Mencatat penjualan.
+- Menghitung keuntungan.
+- Mengelola piutang pelanggan.
+
+### D. Bisnis Jasa
+
+Contoh:
+
+- Laundry.
+- Desain grafis.
+- Digital agency.
+- Servis komputer.
+- Fotografi.
+- Freelance.
+
+Kebutuhan:
+
+- Mencatat pemasukan.
+- Mencatat biaya operasional.
+- Mengelola pembayaran pelanggan.
+- Menghitung profit proyek.
+
+---
+
+# 3. CORE FEATURES
+
+Aplikasi memiliki modul utama:
+
+1. Dashboard Overview
+2. Transactions
+3. Sales Management
+4. Expense Management
+5. Product Management
+6. HPP Calculator
+7. Selling Price Calculator
+8. Profit & Margin Calculator
+9. Debt & Receivables Management
+10. Financial Reports
+11. Business Analytics
+12. AI Financial Assistant
+13. Receipt Scanner / OCR
+14. Notifications
+15. Settings & Business Profile
+
+---
+
+# 4. UI/UX DESIGN SYSTEM
+
+## 4.1 Design Direction
+
+Gunakan desain:
+
+- Modern SaaS dashboard.
+- Minimalis.
+- Premium.
+- Profesional.
+- Clean.
+- Tidak terlalu ramai.
+- Mudah digunakan pemula.
+- Tidak terlihat seperti template dashboard generik.
+- Tidak berlebihan menggunakan gradient.
+- Tidak menggunakan efek glassmorphism berlebihan.
+- Fokus pada data dan kemudahan penggunaan.
+
+Inspirasi desain:
+
+- Linear.
+- Stripe Dashboard.
+- Notion.
+- Modern banking dashboards.
+- Fintech applications.
+
+## 4.2 Color Palette
+
+Primary:
+
+- Deep Emerald Green: #166534
+- Forest Green: #14532D
+
+Secondary:
+
+- Soft Green: #DCFCE7
+- Mint: #F0FDF4
+
+Background:
+
+- Main Background: #F8FAFC
+- Card Background: #FFFFFF
+
+Text:
+
+- Primary Text: #111827
+- Secondary Text: #64748B
+- Muted Text: #94A3B8
+
+Status:
+
+- Success: #16A34A
+- Warning: #F59E0B
+- Danger: #DC2626
+- Info: #2563EB
+
+Gunakan warna hijau sebagai identitas pertumbuhan, keuntungan, dan kesehatan keuangan.
+
+## 4.3 Typography
+
+Gunakan font modern dan mudah dibaca:
+
+- Inter
+- Plus Jakarta Sans
+- Manrope
+
+Hierarchy:
+
+- Page Title: 24–32px
+- Section Title: 18–22px
+- Card Title: 14–16px
+- Body: 14–16px
+- Supporting Text: 12–13px
+
+## 4.4 Layout
+
+Desktop:
+
+- Sidebar navigation di sebelah kiri.
+- Top navigation/header.
+- Main content area.
+- Responsive cards.
+- Grafik dan tabel.
+
+Mobile:
+
+- Navigation bottom bar atau sidebar drawer.
+- KPI cards menyesuaikan ukuran layar.
+- Tabel menjadi card/list bila diperlukan.
+- Tombol tambah transaksi mudah dijangkau.
+- Semua fitur tetap usable pada smartphone.
+
+## 4.5 Sidebar Navigation
+
+Menu:
+
+- Dashboard
+- Transaksi
+- Penjualan
+- Pengeluaran
+- Produk
+- Kalkulator HPP
+- Kalkulator Harga
+- Hutang & Piutang
+- Laporan
+- Analisis Bisnis
+- AI Finance Assistant
+
+Bottom sidebar:
+
+- Profil Bisnis
+- Pengaturan
+- Bantuan
+- Profil Pengguna
+
+## 4.6 Global Header
+
+Header menampilkan:
+
+- Breadcrumb.
+- Page title jika diperlukan.
+- Date selector.
+- Notification button.
+- Quick Add Transaction.
+- User profile menu.
+
+---
+
+# 5. AUTHENTICATION & ONBOARDING
+
+## 5.1 Authentication
+
+Implementasikan:
+
+- Register.
+- Login.
+- Logout.
+- Forgot password.
+- Reset password.
+- Session management.
+- Secure authentication.
+
+Setiap akun harus memiliki data bisnis yang terisolasi.
+
+User A tidak boleh dapat melihat atau mengakses data User B.
+
+## 5.2 Onboarding
+
+Setelah pengguna mendaftar, tampilkan onboarding wizard.
+
+### Step 1 — Informasi Bisnis
+
+Fields:
+
+- Nama bisnis.
+- Jenis bisnis.
+- Kategori bisnis.
+- Deskripsi singkat.
+- Logo bisnis (optional).
+- Nomor WhatsApp (optional).
+
+Kategori bisnis:
+
+- Makanan & Minuman.
+- Fashion.
+- Retail.
+- Jasa.
+- Online Shop.
+- Reseller.
+- Beauty.
+- Kerajinan.
+- Digital Product.
+- Lainnya.
+
+### Step 2 — Informasi Keuangan
+
+Fields:
+
+- Modal awal.
+- Saldo kas saat ini.
+- Target omzet bulanan.
+- Target keuntungan bulanan.
+- Periode bisnis mulai.
+
+### Step 3 — Preferensi
+
+Fields:
+
+- Mata uang: IDR.
+- Format angka: Indonesia.
+- Zona waktu: WIB / WITA / WIT.
+- Periode laporan default.
+- Metode pencatatan.
+
+### Step 4 — Complete
+
+Tampilkan:
+
+"Bisnis kamu siap dikelola!"
+
+CTA:
+
+- Mulai Kelola Keuangan.
+- Tambahkan Transaksi Pertama.
+
+Onboarding harus dapat dilewati sebagian dan informasi bisnis dapat diedit kapan saja.
+
+---
+
+# 6. DASHBOARD OVERVIEW
+
+Dashboard adalah halaman utama aplikasi.
+
+Tujuannya memberikan gambaran kondisi bisnis secara cepat tanpa harus membuka setiap menu.
+
+## 6.1 Welcome Section
+
+Tampilkan:
+
+"Selamat pagi, [Nama Pengguna]!"
+
+"Berikut ringkasan kondisi keuangan bisnis kamu."
+
+Tambahkan date range selector:
+
+- Hari ini.
+- Kemarin.
+- 7 hari terakhir.
+- 30 hari terakhir.
+- Bulan ini.
+- Bulan lalu.
+- Tahun ini.
+- Custom date.
+
+## 6.2 KPI Cards
+
+Tampilkan 4 kartu utama:
+
+### Card 1 — Total Omzet
+
+Menampilkan jumlah pendapatan penjualan pada periode terpilih.
+
+Data:
+
+- Total omzet.
+- Persentase perubahan dibanding periode sebelumnya.
+- Mini trend chart.
+
+### Card 2 — Total Pengeluaran
+
+Menampilkan total biaya pada periode terpilih.
+
+Data:
+
+- Total pengeluaran.
+- Perbandingan periode sebelumnya.
+
+### Card 3 — Estimasi Laba
+
+Menampilkan estimasi laba berdasarkan data yang tersedia.
+
+Data:
+
+- Nilai laba.
+- Perbandingan periode sebelumnya.
+- Indikator positif atau negatif.
+
+### Card 4 — Saldo Kas
+
+Menampilkan saldo kas bisnis berdasarkan pencatatan transaksi.
+
+Data:
+
+- Saldo.
+- Perubahan saldo.
+
+Semua KPI harus berasal dari database dan diperbarui secara dinamis.
+
+## 6.3 Financial Overview Chart
+
+Grafik utama:
+
+- Omzet.
+- Pengeluaran.
+- Laba.
+
+Jenis grafik:
+
+- Line chart.
+- Area chart.
+
+User dapat mengganti periode:
+
+- 7 hari.
+- 30 hari.
+- 90 hari.
+- 12 bulan.
+
+Tooltip menampilkan:
+
+- Tanggal.
+- Omzet.
+- Pengeluaran.
+- Laba.
+
+## 6.4 Expense Breakdown
+
+Gunakan Donut Chart untuk menampilkan pengeluaran berdasarkan kategori.
+
+Contoh kategori:
+
+- Bahan baku.
+- Operasional.
+- Marketing.
+- Transportasi.
+- Gaji.
+- Sewa.
+- Internet.
+- Packaging.
+- Peralatan.
+- Lainnya.
+
+Klik kategori membuka rincian transaksi.
+
+## 6.5 Recent Transactions
+
+Tampilkan transaksi terbaru.
+
+Columns:
+
+- Tanggal.
+- Deskripsi.
+- Kategori.
+- Jenis.
+- Nominal.
+- Status.
+
+Transaction types:
+
+- Pemasukan.
+- Pengeluaran.
+- Transfer.
+
+CTA:
+
+- Lihat Semua Transaksi.
+- Tambah Transaksi.
+
+## 6.6 Product Performance
+
+Tampilkan:
+
+- Produk terlaris.
+- Produk dengan omzet terbesar.
+- Produk dengan profit terbesar.
+- Produk dengan margin tertinggi.
+
+Gunakan ranking sederhana dan bar chart.
+
+## 6.7 AI Business Insight
+
+Tampilkan kartu insight AI yang dihasilkan berdasarkan data aktual.
+
+Contoh:
+
+- Pengeluaran bahan baku meningkat dibanding minggu sebelumnya.
+- Produk A memberikan kontribusi omzet terbesar.
+- Omzet minggu ini mengalami penurunan.
+- Pengeluaran marketing memiliki porsi terbesar bulan ini.
+
+AI hanya boleh membuat insight berdasarkan data yang tersedia.
+
+Jangan mengarang angka.
+
+Jika data belum cukup, tampilkan:
+
+"Belum cukup data untuk memberikan analisis yang akurat. Tambahkan transaksi terlebih dahulu."
+
+---
+
+# 7. TRANSACTION MANAGEMENT
+
+## 7.1 Transaction Types
+
+Jenis transaksi:
+
+- Income.
+- Expense.
+- Transfer.
+- Refund.
+- Adjustment.
+
+Untuk versi MVP, prioritaskan Income, Expense, dan Transfer.
+
+## 7.2 Add Transaction
+
+Tombol:
+
+"+ Tambah Transaksi"
+
+Form fields:
+
+- Jenis transaksi.
+- Nama transaksi.
+- Nominal.
+- Tanggal.
+- Kategori.
+- Metode pembayaran.
+- Produk (optional).
+- Pelanggan/vendor (optional).
+- Catatan.
+- Attachment.
+- Status.
+
+## 7.3 Income Transaction
+
+Fields:
+
+- Nama pemasukan.
+- Nominal.
+- Tanggal.
+- Kategori pemasukan.
+- Sumber pemasukan.
+- Metode pembayaran.
+- Catatan.
+
+Kategori:
+
+- Penjualan produk.
+- Penjualan jasa.
+- Pendapatan lainnya.
+
+## 7.4 Expense Transaction
+
+Fields:
+
+- Nama pengeluaran.
+- Nominal.
+- Tanggal.
+- Kategori.
+- Vendor.
+- Metode pembayaran.
+- Catatan.
+- Foto nota.
+
+Kategori default:
+
+- Bahan baku.
+- Operasional.
+- Transportasi.
+- Packaging.
+- Marketing.
+- Gaji.
+- Sewa.
+- Listrik.
+- Internet.
+- Peralatan.
+- Pajak.
+- Lainnya.
+
+User dapat membuat kategori custom.
+
+## 7.5 Transaction List
+
+Features:
+
+- Search.
+- Filter.
+- Sort.
+- Pagination.
+- Date filter.
+- Category filter.
+- Transaction type filter.
+- Payment method filter.
+
+Actions:
+
+- View.
+- Edit.
+- Delete.
+- Duplicate.
+- Export.
+
+## 7.6 Validation
+
+- Nominal harus lebih besar dari 0.
+- Tanggal wajib.
+- Kategori wajib untuk pemasukan dan pengeluaran.
+- Konfirmasi sebelum menghapus transaksi.
+- Validasi input di frontend dan backend.
+
+---
+
+# 8. SALES MANAGEMENT
+
+## 8.1 Sales Recording
+
+Sales dapat dibuat dengan cepat.
+
+Fields:
+
+- Produk.
+- Quantity.
+- Harga jual.
+- Diskon.
+- Total.
+- Tanggal.
+- Pelanggan (optional).
+- Metode pembayaran.
+- Catatan.
+
+## 8.2 Automatic Calculations
+
+Total penjualan:
+
+Total = Quantity × Harga Jual − Diskon
+
+Jika produk memiliki HPP, sistem menghitung estimasi cost of goods sold.
+
+Estimasi laba kotor:
+
+Laba Kotor = Total Penjualan − Total HPP Produk Terjual
+
+## 8.3 Sales Status
+
+- Paid.
+- Unpaid.
+- Partial Payment.
+- Cancelled.
+
+## 8.4 Sales Dashboard
+
+Tampilkan:
+
+- Total sales.
+- Total quantity.
+- Average order value.
+- Total diskon.
+- Gross profit.
+- Top-selling products.
+
+---
+
+# 9. EXPENSE MANAGEMENT
+
+## 9.1 Expense Categories
+
+Kategori pengeluaran harus dapat ditambahkan, diedit, dan dihapus oleh user.
+
+Default categories:
+
+- Bahan Baku.
+- Operasional.
+- Marketing.
+- Transportasi.
+- Packaging.
+- Gaji.
+- Sewa.
+- Listrik.
+- Internet.
+- Peralatan.
+- Pajak.
+- Lainnya.
+
+## 9.2 Expense Analytics
+
+Tampilkan:
+
+- Total pengeluaran.
+- Perbandingan periode.
+- Expense by category.
+- Expense trend.
+- Expense list.
+
+## 9.3 Recurring Expenses
+
+User dapat membuat pengeluaran berulang:
+
+- Harian.
+- Mingguan.
+- Bulanan.
+
+Contoh:
+
+- Sewa.
+- Internet.
+- Gaji.
+- Langganan software.
+
+Recurring expense harus menghasilkan transaksi sesuai jadwal dan tidak boleh membuat transaksi ganda apabila proses dijalankan ulang.
+
+---
+
+# 10. PRODUCT MANAGEMENT
+
+## 10.1 Product List
+
+Fields:
+
+- Nama produk.
+- SKU.
+- Kategori.
+- Foto.
+- Deskripsi.
+- Harga jual.
+- HPP.
+- Unit.
+- Stok (optional).
+- Status.
+
+## 10.2 Product Types
+
+- Produk fisik.
+- Makanan/minuman.
+- Jasa.
+- Produk digital.
+
+## 10.3 Product Analytics
+
+Setiap produk memiliki informasi:
+
+- Total penjualan.
+- Total quantity sold.
+- Revenue.
+- Cost.
+- Gross profit.
+- Profit margin.
+- Average selling price.
+
+## 10.4 Product Detail
+
+Tampilkan:
+
+- Informasi produk.
+- Harga jual.
+- HPP.
+- Margin.
+- Riwayat penjualan.
+- Grafik performa.
+- Analisis AI.
+
+---
+
+# 11. HPP CALCULATOR
+
+Kalkulator HPP harus menjadi salah satu fitur utama.
+
+## 11.1 Purpose
+
+Membantu pemilik bisnis mengetahui biaya sebenarnya untuk membuat satu produk atau satu batch produksi.
+
+## 11.2 HPP Calculator Form
+
+Fields:
+
+- Nama produk.
+- Jumlah hasil produksi.
+- Nama bahan.
+- Quantity bahan.
+- Harga bahan.
+- Unit bahan.
+- Biaya packaging.
+- Biaya tenaga kerja.
+- Biaya operasional produksi.
+- Biaya tambahan.
+
+User dapat menambahkan banyak komponen.
+
+## 11.3 Automatic Calculation
+
+Total bahan baku:
+
+Total Biaya Bahan = Σ biaya seluruh bahan
+
+Total Biaya Produksi:
+
+Total Biaya Produksi = Biaya Bahan + Packaging + Tenaga Kerja + Operasional + Biaya Tambahan
+
+HPP per unit:
+
+HPP per Unit = Total Biaya Produksi ÷ Jumlah Produk Jadi
+
+## 11.4 HPP Breakdown
+
+Tampilkan:
+
+- Total bahan baku.
+- Packaging.
+- Tenaga kerja.
+- Operasional.
+- Biaya tambahan.
+- Total produksi.
+- HPP per unit.
+
+Visualisasi:
+
+Donut chart untuk distribusi biaya.
+
+## 11.5 Save HPP
+
+User dapat:
+
+- Menyimpan kalkulasi.
+- Mengubah kalkulasi.
+- Duplikasi.
+- Menghubungkan HPP dengan produk.
+- Menghitung ulang ketika biaya bahan berubah.
+
+## 11.6 HPP History
+
+Simpan histori perubahan HPP.
+
+Tampilkan:
+
+- Tanggal.
+- HPP sebelumnya.
+- HPP baru.
+- Perubahan.
+- Komponen yang berubah.
+
+Jangan mengubah histori penjualan yang sudah terjadi ketika HPP produk diperbarui.
+
+---
+
+# 12. SELLING PRICE CALCULATOR
+
+## 12.1 Purpose
+
+Membantu menentukan harga jual yang sesuai berdasarkan biaya, target keuntungan, dan margin.
+
+## 12.2 Input
+
+- HPP per unit.
+- Biaya tambahan per unit.
+- Target margin.
+- Target markup.
+- Diskon yang direncanakan.
+- Biaya platform (optional).
+- Biaya pembayaran (optional).
+
+## 12.3 Calculation Modes
+
+### Mode 1 — Berdasarkan Target Markup
+
+Harga jual:
+
+Harga Jual = HPP × (1 + Markup)
+
+Contoh:
+
+HPP = Rp10.000
+
+Markup = 50%
+
+Harga jual = Rp15.000
+
+### Mode 2 — Berdasarkan Target Margin
+
+Harga Jual:
+
+Harga Jual = HPP ÷ (1 − Target Margin)
+
+Contoh:
+
+HPP = Rp10.000
+
+Target margin = 40%
+
+Harga jual = Rp16.667
+
+Jangan menyamakan markup dan margin.
+
+## 12.4 Pricing Results
+
+Tampilkan:
+
+- HPP.
+- Harga jual rekomendasi.
+- Laba per unit.
+- Margin.
+- Markup.
+- Harga jual minimum.
+- Harga jual dengan target margin.
+
+## 12.5 Price Comparison
+
+Tampilkan 3 simulasi:
+
+- Harga hemat.
+- Harga normal.
+- Harga premium.
+
+User dapat mengedit target profit untuk setiap simulasi.
+
+## 12.6 Pricing Notes
+
+AI boleh memberikan saran berdasarkan biaya dan informasi pasar yang diberikan user.
+
+Jangan menyatakan harga sebagai harga pasar pasti jika tidak memiliki data pasar yang valid.
+
+---
+
+# 13. PROFIT & MARGIN CALCULATOR
+
+## 13.1 Purpose
+
+Menghitung profit dan margin bisnis atau produk.
+
+## 13.2 Inputs
+
+- Revenue.
+- HPP.
+- Biaya operasional.
+- Biaya marketing.
+- Biaya platform.
+- Biaya lainnya.
+
+## 13.3 Calculations
+
+Gross Profit:
+
+Gross Profit = Revenue − COGS
+
+Net Profit Estimate:
+
+Net Profit = Revenue − COGS − Operating Expenses
+
+Gross Margin:
+
+Gross Margin = (Gross Profit ÷ Revenue) × 100%
+
+Net Margin:
+
+Net Margin = (Net Profit ÷ Revenue) × 100%
+
+Jika Revenue = 0, tampilkan margin 0 atau N/A tanpa error.
+
+## 13.4 Results
+
+Tampilkan:
+
+- Omzet.
+- Total HPP.
+- Laba kotor.
+- Biaya operasional.
+- Estimasi laba bersih.
+- Gross margin.
+- Net margin.
+
+---
+
+# 14. DEBT & RECEIVABLES MANAGEMENT
+
+## 14.1 Purpose
+
+Mengelola hutang bisnis dan piutang pelanggan dengan sederhana.
+
+## 14.2 Receivables
+
+Fields:
+
+- Nama pelanggan.
+- Nomor kontak (optional).
+- Nominal.
+- Tanggal transaksi.
+- Due date.
+- Status pembayaran.
+- Catatan.
+
+Status:
+
+- Belum dibayar.
+- Dibayar sebagian.
+- Lunas.
+- Terlambat.
+
+## 14.3 Payables
+
+Fields:
+
+- Nama vendor.
+- Nominal hutang.
+- Tanggal.
+- Due date.
+- Status.
+- Catatan.
+
+## 14.4 Dashboard
+
+Tampilkan:
+
+- Total piutang.
+- Total hutang.
+- Piutang jatuh tempo.
+- Hutang jatuh tempo.
+- Hutang/pelunasan terbaru.
+
+## 14.5 Payment Recording
+
+Ketika user mencatat pembayaran:
+
+- Update saldo outstanding.
+- Update status.
+- Simpan riwayat pembayaran.
+- Jangan menghapus catatan pembayaran sebelumnya.
+
+## 14.6 Reminders
+
+Tampilkan reminder:
+
+- Piutang akan jatuh tempo.
+- Piutang terlambat.
+- Hutang akan jatuh tempo.
+
+Reminder bersifat informatif, bukan mengirim pesan otomatis kepada pihak ketiga kecuali integrasi secara eksplisit diaktifkan.
+
+---
+
+# 15. FINANCIAL REPORTS
+
+## 15.1 Report Types
+
+- Daily Report.
+- Weekly Report.
+- Monthly Report.
+- Annual Report.
+- Custom Period Report.
+
+## 15.2 Financial Summary
+
+Tampilkan:
+
+- Total pemasukan.
+- Total pengeluaran.
+- Omzet.
+- HPP.
+- Laba kotor.
+- Biaya operasional.
+- Estimasi laba bersih.
+- Cashflow.
+- Hutang.
+- Piutang.
+
+## 15.3 Report Charts
+
+Chart types:
+
+- Line chart.
+- Bar chart.
+- Donut chart.
+- Area chart.
+
+Charts:
+
+### Revenue vs Expense
+
+Line chart:
+
+- Revenue.
+- Expense.
+
+### Profit Trend
+
+Area chart:
+
+- Gross profit.
+- Net profit estimate.
+
+### Expense Breakdown
+
+Donut chart:
+
+- Expense category.
+
+### Sales Performance
+
+Bar chart:
+
+- Revenue per day/week/month.
+
+## 15.4 Export
+
+Export reports:
+
+- PDF.
+- Excel (.xlsx).
+- CSV.
+
+PDF harus memiliki:
+
+- Nama bisnis.
+- Periode laporan.
+- Summary.
+- Grafik jika memungkinkan.
+- Data transaksi.
+- Total.
+- Timestamp export.
+
+Excel harus memiliki sheet:
+
+- Summary.
+- Income.
+- Expenses.
+- Transactions.
+- Product Performance.
+
+CSV harus berformat sesuai data dan dapat dibuka di spreadsheet.
+
+---
+
+# 16. BUSINESS ANALYTICS
+
+## 16.1 Overview
+
+Analytics harus membantu user memahami kondisi bisnis tanpa memerlukan kemampuan analisis data.
+
+## 16.2 Revenue Analysis
+
+- Revenue trend.
+- Revenue growth.
+- Daily average revenue.
+- Monthly comparison.
+- Revenue by category.
+- Revenue by product.
+
+## 16.3 Expense Analysis
+
+- Total expense.
+- Expense growth.
+- Expense categories.
+- Highest expense.
+- Expense trend.
+
+## 16.4 Product Analysis
+
+- Top products.
+- Best revenue products.
+- Best profit products.
+- Lowest margin products.
+- Products with declining sales.
+
+## 16.5 Profit Analysis
+
+- Gross profit.
+- Net profit estimate.
+- Margin.
+- Profit trend.
+- Profit by product.
+
+## 16.6 Period Comparison
+
+Compare:
+
+- Current period vs previous period.
+- This month vs last month.
+- This week vs previous week.
+- This year vs last year.
+
+Semua perbandingan harus menggunakan periode yang sebanding.
+
+---
+
+# 17. AI FINANCIAL ASSISTANT
+
+## 17.1 Overview
+
+AI Financial Assistant merupakan fitur AI utama aplikasi.
+
+AI harus berperan sebagai asisten keuangan bisnis yang menjelaskan data menggunakan bahasa Indonesia sederhana.
+
+AI bukan sekadar chatbot umum.
+
+AI harus dapat menggunakan konteks:
+
+- Informasi bisnis.
+- Transaksi.
+- Penjualan.
+- Pengeluaran.
+- Produk.
+- HPP.
+- Hutang.
+- Piutang.
+- Laporan.
+- Grafik.
+- Rentang tanggal yang dipilih.
+
+## 17.2 AI Chat Interface
+
+Layout:
+
+- Chat panel.
+- Conversation history.
+- Message input.
+- Send button.
+- Suggested questions.
+- Loading state.
+- Error state.
+- New conversation.
+- Clear conversation.
+
+## 17.3 Suggested Questions
+
+Contoh:
+
+- Berapa keuntungan bisnis saya bulan ini?
+- Kenapa pengeluaran bulan ini meningkat?
+- Produk mana yang paling menguntungkan?
+- Berapa omzet minggu ini?
+- Apakah bisnis saya mengalami peningkatan?
+- Pengeluaran terbesar saya apa?
+- Berapa harga jual ideal produk saya?
+- Apa yang perlu saya evaluasi?
+- Bagaimana cara meningkatkan margin?
+- Apakah kondisi keuangan bisnis saya sehat?
+
+## 17.4 AI Response Structure
+
+AI harus memberikan jawaban dengan format:
+
+1. Kesimpulan singkat.
+2. Data yang mendukung.
+3. Insight.
+4. Rekomendasi.
+5. Catatan apabila data tidak lengkap.
+
+Contoh:
+
+**Ringkasan**
+
+Omzet bisnis kamu pada bulan ini sebesar Rp8.500.000.
+
+**Insight**
+
+Pengeluaran mencapai Rp5.200.000 atau sekitar 61,2% dari omzet.
+
+**Analisis**
+
+Pengeluaran terbesar berasal dari bahan baku.
+
+**Rekomendasi**
+
+Evaluasi penggunaan bahan baku, biaya pembelian, dan harga supplier. Jangan langsung mengurangi kualitas produk.
+
+AI harus dapat menampilkan angka, tabel kecil, bullet list, dan highlight data.
+
+## 17.5 AI Context & Data Grounding
+
+AI harus menggunakan data keuangan yang telah dihitung oleh backend.
+
+Jangan mengandalkan AI untuk melakukan perhitungan keuangan utama secara bebas.
+
+Flow:
+
+1. User mengajukan pertanyaan.
+2. Backend mengidentifikasi intent.
+3. Backend mengambil data yang relevan.
+4. Backend menghitung agregasi keuangan.
+5. Data dan konteks dikirim ke AI.
+6. AI menghasilkan penjelasan.
+7. Frontend menampilkan jawaban.
+
+AI tidak boleh:
+
+- Mengarang transaksi.
+- Mengarang omzet.
+- Mengarang laba.
+- Mengarang data produk.
+- Mengarang persentase.
+- Menganggap data kosong sebagai nol apabila data sebenarnya belum tersedia.
+- Memberikan kesimpulan pasti dari data yang tidak lengkap.
+
+## 17.6 AI Financial Disclaimer
+
+Tampilkan disclaimer:
+
+"Insight AI merupakan analisis berdasarkan data yang kamu masukkan. Gunakan sebagai bahan pertimbangan dan periksa kembali keputusan keuangan bisnis kamu."
+
+---
+
+# 18. RECEIPT SCANNER & OCR
+
+## 18.1 Purpose
+
+Memudahkan user mencatat transaksi tanpa mengetik semua data secara manual.
+
+## 18.2 Upload
+
+Supported:
+
+- JPG.
+- JPEG.
+- PNG.
+- WEBP.
+- PDF, jika OCR pipeline mendukung.
+
+## 18.3 Upload Interface
+
+Tampilkan:
+
+- Upload file.
+- Drag & drop.
+- Preview gambar.
+- Retake / replace.
+- Remove file.
+
+## 18.4 OCR Extraction
+
+AI/OCR mencoba membaca:
+
+- Nama toko.
+- Tanggal.
+- Nomor nota.
+- Daftar barang.
+- Quantity.
+- Harga.
+- Subtotal.
+- Pajak jika ada.
+- Total.
+- Metode pembayaran jika tersedia.
+
+## 18.5 Confirmation Workflow
+
+Jangan langsung menyimpan transaksi dari hasil OCR.
+
+Workflow:
+
+1. Upload nota.
+2. OCR extraction.
+3. AI parsing.
+4. Tampilkan hasil draft.
+5. User mengoreksi data.
+6. User menekan Simpan Transaksi.
+7. Transaksi disimpan.
+
+## 18.6 Validation
+
+- Jika total tidak terbaca, user dapat memasukkan manual.
+- Jika tanggal tidak jelas, jangan menebak.
+- Jika nama item tidak jelas, tandai.
+- Jika OCR confidence rendah, tampilkan warning.
+- Pastikan total item tidak otomatis dianggap benar tanpa konfirmasi.
+
+---
+
+# 19. CASHFLOW MANAGEMENT
+
+## 19.1 Cashflow Overview
+
+Tampilkan:
+
+- Opening balance.
+- Cash in.
+- Cash out.
+- Closing balance.
+
+Formula:
+
+Closing Balance = Opening Balance + Cash In − Cash Out
+
+## 19.2 Cashflow Chart
+
+Line chart:
+
+- Inflow.
+- Outflow.
+- Net cashflow.
+
+## 19.3 Cashflow Categories
+
+- Operating.
+- Investing.
+- Financing.
+
+Untuk MVP, cashflow dapat menggunakan klasifikasi sederhana dan user-defined.
+
+## 19.4 Cashflow Warning
+
+Tampilkan warning jika:
+
+- Pengeluaran melebihi pemasukan pada periode tertentu.
+- Saldo kas rendah.
+- Banyak piutang belum dibayar.
+
+Warning hanya berdasarkan kondisi yang dihitung dari data.
+
+---
+
+# 20. NOTIFICATIONS & ALERTS
+
+Notifications:
+
+- Pengeluaran meningkat.
+- Saldo rendah.
+- Piutang jatuh tempo.
+- Hutang jatuh tempo.
+- Target omzet tercapai.
+- Target profit tercapai.
+- Produk mengalami penurunan performa.
+- Transaksi terbaru.
+
+Notification center:
+
+- Read.
+- Unread.
+- Mark all as read.
+- Clear notification.
+
+Jangan membuat notifikasi berdasarkan data yang tidak valid.
+
+---
+
+# 21. SETTINGS
+
+## 21.1 Business Settings
+
+- Nama bisnis.
+- Logo.
+- Deskripsi.
+- Kategori.
+- Alamat.
+- Nomor telepon.
+- Email.
+- Target omzet.
+- Target profit.
+
+## 21.2 User Settings
+
+- Nama.
+- Foto profil.
+- Email.
+- Password.
+- Preferred language.
+
+## 21.3 Finance Settings
+
+- Currency.
+- Format angka.
+- Timezone.
+- Default reporting period.
+- Expense categories.
+- Income categories.
+- Payment methods.
+
+## 21.4 AI Settings
+
+- AI model configuration jika sistem mendukung.
+- AI preferences.
+- Response style.
+- AI usage history.
+
+API keys tidak boleh ditampilkan secara publik atau disimpan di browser dalam bentuk plaintext.
+
+---
+
+# 22. DATABASE ARCHITECTURE
+
+Gunakan database relational.
+
+Recommended:
+
+- PostgreSQL.
+- Supabase PostgreSQL.
+
+## 22.1 Tables
+
+### users
+
+- id
+- full_name
+- email
+- password_hash atau authentication provider ID
+- created_at
+- updated_at
+
+### businesses
+
+- id
+- user_id
+- business_name
+- business_type
+- business_category
+- description
+- logo_url
+- phone
+- address
+- initial_balance
+- currency
+- timezone
+- created_at
+- updated_at
+
+### transactions
+
+- id
+- business_id
+- user_id
+- type
+- category_id
+- description
+- amount
+- transaction_date
+- payment_method
+- reference_number
+- attachment_url
+- notes
+- created_at
+- updated_at
+
+### transaction_categories
+
+- id
+- business_id
+- name
+- type
+- color
+- icon
+- is_default
+- created_at
+
+### products
+
+- id
+- business_id
+- name
+- sku
+- category
+- description
+- image_url
+- selling_price
+- current_cost
+- unit
+- stock
+- is_active
+- created_at
+- updated_at
+
+### sales
+
+- id
+- business_id
+- sale_number
+- customer_id
+- sale_date
+- subtotal
+- discount
+- total
+- cost_total
+- profit_total
+- payment_status
+- payment_method
+- notes
+- created_at
+- updated_at
+
+### sale_items
+
+- id
+- sale_id
+- product_id
+- product_name_snapshot
+- quantity
+- unit_price
+- unit_cost_snapshot
+- discount
+- total
+- profit
+
+### expenses
+
+- id
+- business_id
+- category_id
+- expense_name
+- vendor
+- amount
+- expense_date
+- payment_method
+- notes
+- attachment_url
+- created_at
+- updated_at
+
+### product_costs
+
+- id
+- product_id
+- cost_name
+- quantity
+- unit
+- unit_price
+- total_cost
+- cost_type
+- created_at
+
+### hpp_calculations
+
+- id
+- business_id
+- product_id
+- calculation_name
+- production_quantity
+- total_cost
+- cost_per_unit
+- created_at
+- updated_at
+
+### hpp_items
+
+- id
+- calculation_id
+- item_name
+- quantity
+- unit
+- unit_price
+- total_cost
+- cost_type
+
+### receivables
+
+- id
+- business_id
+- customer_name
+- customer_contact
+- amount
+- paid_amount
+- outstanding_amount
+- due_date
+- status
+- notes
+- created_at
+- updated_at
+
+### payables
+
+- id
+- business_id
+- vendor_name
+- amount
+- paid_amount
+- outstanding_amount
+- due_date
+- status
+- notes
+- created_at
+- updated_at
+
+### payment_records
+
+- id
+- business_id
+- payable_id
+- receivable_id
+- amount
+- payment_date
+- payment_method
+- notes
+- created_at
+
+### AI conversations
+
+- id
+- user_id
+- business_id
+- title
+- created_at
+- updated_at
+
+### AI messages
+
+- id
+- conversation_id
+- role
+- content
+- metadata
+- created_at
+
+### receipts
+
+- id
+- business_id
+- user_id
+- file_url
+- ocr_text
+- parsed_data
+- status
+- confidence
+- created_at
+- updated_at
+
+### notifications
+
+- id
+- user_id
+- business_id
+- title
+- description
+- type
+- is_read
+- created_at
+
+Implement foreign keys, indexes, data constraints, and tenant isolation.
+
+---
+
+# 23. TECH STACK
+
+Recommended stack:
+
+## Frontend
+
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- shadcn/ui.
+- Lucide Icons.
+
+## Charts
+
+- Recharts.
+
+## Backend
+
+Choose one architecture:
+
+Option A:
+
+- Supabase.
+- PostgreSQL.
+- Supabase Auth.
+- Storage.
+- Row Level Security.
+
+Option B:
+
+- Node.js.
+- Express.
+- PostgreSQL.
+- Prisma ORM.
+- Secure authentication.
+
+Prefer Option A for a faster MVP unless a custom backend is required.
+
+## AI
+
+Use an AI provider abstraction layer.
+
+Potential providers:
+
+- Google Gemini.
+- OpenRouter.
+- Maia Router.
+- NaraRouter.
+- Custom API endpoint.
+
+AI integration must be configurable through secure server-side environment variables.
+
+## OCR
+
+Use:
+
+- OCR provider.
+- Vision-capable AI model.
+- Structured extraction.
+
+OCR should be modular so the provider can be changed.
+
+## File Storage
+
+Use:
+
+- Supabase Storage.
+- Secure upload policies.
+- Private file storage for receipts.
+
+## Export
+
+- PDF generation.
+- Excel export.
+- CSV export.
+
+---
+
+# 24. API STRUCTURE
+
+Implement secure API endpoints.
+
+## Dashboard
+
+- GET /api/dashboard/summary
+- GET /api/dashboard/chart
+- GET /api/dashboard/insights
+- GET /api/dashboard/product-performance
+
+## Transactions
+
+- GET /api/transactions
+- POST /api/transactions
+- GET /api/transactions/\:id
+- PUT /api/transactions/\:id
+- DELETE /api/transactions/\:id
+
+## Sales
+
+- GET /api/sales
+- POST /api/sales
+- GET /api/sales/\:id
+- PUT /api/sales/\:id
+- DELETE /api/sales/\:id
+
+## Products
+
+- GET /api/products
+- POST /api/products
+- GET /api/products/\:id
+- PUT /api/products/\:id
+- DELETE /api/products/\:id
+
+## HPP
+
+- POST /api/hpp/calculate
+- GET /api/hpp
+- POST /api/hpp/save
+- GET /api/hpp/\:id
+- PUT /api/hpp/\:id
+- DELETE /api/hpp/\:id
+
+## Reports
+
+- GET /api/reports/summary
+- GET /api/reports/transactions
+- GET /api/reports/profit
+- GET /api/reports/cashflow
+- GET /api/reports/products
+- GET /api/reports/export
+
+## AI
+
+- POST /api/ai/financial-assistant
+- POST /api/ai/business-insight
+- POST /api/ai/receipt-parser
+
+## Debt
+
+- GET /api/receivables
+- POST /api/receivables
+- PUT /api/receivables/\:id
+- GET /api/payables
+- POST /api/payables
+- PUT /api/payables/\:id
+
+All APIs must:
+
+- Validate input.
+- Authenticate requests.
+- Enforce business ownership.
+- Handle errors.
+- Return consistent response structures.
+- Avoid exposing internal secrets.
+
+---
+
+# 25. FORMATTING & FINANCIAL RULES
+
+## 25.1 Currency
+
+Use Indonesian Rupiah.
+
+Example:
+
+Rp1.500.000
+
+Do not display excessive decimal places.
+
+## 25.2 Date
+
+Use Indonesian date formatting.
+
+Example:
+
+20 November 2026
+
+## 25.3 Number Formatting
+
+Use locale:
+
+id-ID
+
+## 25.4 Financial Precision
+
+Use integer-based Rupiah storage whenever possible.
+
+Avoid floating-point rounding errors in financial calculations.
+
+## 25.5 Financial Definitions
+
+The application must distinguish:
+
+- Revenue.
+- Cash received.
+- Cost of Goods Sold.
+- Gross Profit.
+- Operating Expenses.
+- Net Profit Estimate.
+- Cash Balance.
+- Accounts Receivable.
+- Accounts Payable.
+
+Do not treat revenue and cash received as the same when payment status is unpaid.
+
+Do not treat cash balance and profit as the same metric.
+
+---
+
+# 26. UX REQUIREMENTS
+
+## 26.1 Simplicity
+
+A user without accounting experience must be able to use the application.
+
+Use simple terms.
+
+Instead of:
+
+"Net Income"
+
+Use:
+
+"Estimasi Laba Bersih"
+
+Instead of:
+
+"Accounts Receivable"
+
+Use:
+
+"Piutang Pelanggan"
+
+Instead of:
+
+"Cost of Goods Sold"
+
+Use:
+
+"HPP Produk Terjual"
+
+## 26.2 Empty States
+
+Every page must have a useful empty state.
+
+Example:
+
+"Belum ada transaksi."
+
+"Mulai catat pemasukan dan pengeluaran untuk melihat kondisi bisnis kamu."
+
+CTA:
+
+"Tambah Transaksi"
+
+## 26.3 Loading States
+
+Implement:
+
+- Skeleton loading.
+- Loading spinner.
+- Button loading.
+- AI response loading.
+
+## 26.4 Error States
+
+Display understandable messages.
+
+Do not display raw server errors to the user.
+
+Example:
+
+"Transaksi belum berhasil disimpan. Periksa koneksi dan coba kembali."
+
+## 26.5 Confirmation Dialogs
+
+Confirmation is required for:
+
+- Delete transaction.
+- Delete product.
+- Delete category.
+- Delete HPP calculation.
+- Delete conversation.
+
+## 26.6 Toast Notifications
+
+Success:
+
+- Transaksi berhasil disimpan.
+- Produk berhasil ditambahkan.
+- HPP berhasil dihitung.
+- Laporan berhasil diekspor.
+
+Error:
+
+- Gagal menyimpan.
+- Data tidak valid.
+- File tidak dapat diproses.
+
+---
+
+# 27. SECURITY & PRIVACY
+
+Implementasikan:
+
+- Authentication.
+- Authorization.
+- Secure session management.
+- Tenant isolation.
+- Row Level Security.
+- Secure API.
+- Input validation.
+- Rate limiting.
+- Secure file upload.
+- File type validation.
+- File size limits.
+- Protection against SQL injection.
+- Protection against XSS.
+- Protection against CSRF where applicable.
+- Secure secret management.
+- Server-side API keys.
+- Audit trail for important changes.
+
+Data keuangan merupakan data privat.
+
+User hanya dapat mengakses data bisnis miliknya sendiri.
+
+AI request tidak boleh mengekspos data bisnis milik pengguna lain.
+
+File nota tidak boleh dapat diakses publik tanpa izin.
+
+---
+
+# 28. PERFORMANCE REQUIREMENTS
+
+Target:
+
+- Dashboard initial load: idealnya kurang dari 3 detik pada koneksi normal.
+- Page transition: cepat dan responsif.
+- Transactions list: pagination.
+- Charts: tidak memuat seluruh data transaksi jika agregasi backend tersedia.
+- AI response: loading state dan timeout handling.
+- OCR: background processing untuk file besar jika diperlukan.
+
+Gunakan database query yang efisien.
+
+Tambahkan indexes untuk:
+
+- business_id.
+- user_id.
+- transaction_date.
+- category_id.
+- product_id.
+- sale_date.
+- due_date.
+
+---
+
+# 29. RESPONSIVE DESIGN
+
+Aplikasi harus berjalan pada:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Smartphone.
+
+Breakpoints:
+
+- Mobile: 320px–767px.
+- Tablet: 768px–1023px.
+- Desktop: 1024px ke atas.
+
+Mobile requirements:
+
+- Sidebar menjadi drawer atau bottom navigation.
+- KPI cards menjadi 1–2 kolom.
+- Charts responsive.
+- Tables dapat di-scroll atau diubah menjadi cards.
+- Form tidak terpotong.
+- CTA mudah diakses.
+- Tidak ada horizontal overflow yang tidak diperlukan.
+
+---
+
+# 30. MVP PRIORITY
+
+## Phase 1 — MVP
+
+Prioritaskan:
+
+- Authentication.
+- Business onboarding.
+- Dashboard.
+- Income transactions.
+- Expense transactions.
+- Transaction categories.
+- Product management.
+- HPP calculator.
+- Selling price calculator.
+- Basic profit calculation.
+- Basic reports.
+- Basic charts.
+- Responsive design.
+
+## Phase 2 — Financial Management
+
+Tambahkan:
+
+- Sales management.
+- Debt management.
+- Receivables.
+- Cashflow.
+- Advanced analytics.
+- PDF export.
+- Excel export.
+- Recurring expenses.
+
+## Phase 3 — AI Features
+
+Tambahkan:
+
+- AI Financial Assistant.
+- Business Insights.
+- AI financial recommendations.
+- Receipt scanner.
+- OCR.
+- Transaction extraction.
+
+## Phase 4 — Advanced
+
+Tambahkan:
+
+- Customer management.
+- Inventory integration.
+- WhatsApp integration.
+- Automatic reminders.
+- Multi-business support.
+- Advanced forecasting.
+- Financial planning.
+
+---
+
+# 31. ACCEPTANCE CRITERIA
+
+Aplikasi dianggap memenuhi MVP apabila:
+
+## Authentication
+
+- User dapat register.
+- User dapat login.
+- User dapat logout.
+- User dapat reset password.
+- Data user terisolasi.
+
+## Dashboard
+
+- KPI menampilkan angka yang sesuai database.
+- Date filter berfungsi.
+- Chart sesuai transaksi.
+- Empty state tersedia.
+- Dashboard responsive.
+
+## Transactions
+
+- User dapat menambah pemasukan.
+- User dapat menambah pengeluaran.
+- User dapat mengedit.
+- User dapat menghapus.
+- Filter berfungsi.
+- Search berfungsi.
+- Data tersimpan di database.
+
+## HPP
+
+- User dapat menambahkan komponen biaya.
+- User dapat menghitung HPP.
+- HPP per unit benar.
+- User dapat menyimpan kalkulasi.
+- Kalkulasi dapat dibuka kembali.
+
+## Selling Price
+
+- Markup calculator benar.
+- Margin calculator benar.
+- Harga rekomendasi benar.
+- Profit per unit benar.
+
+## Reports
+
+- Laporan menampilkan data aktual.
+- Date filter berfungsi.
+- Perhitungan tidak double-count.
+- Export berjalan.
+
+## AI
+
+- AI dapat membaca konteks keuangan bisnis.
+- AI dapat menjawab pertanyaan keuangan.
+- AI tidak mengarang angka.
+- AI menangani data kosong.
+- AI menangani provider error.
+
+## Receipt Scanner
+
+- Upload berhasil.
+- OCR menghasilkan draft.
+- User dapat mengedit.
+- User dapat menyetujui.
+- Transaksi baru disimpan setelah approval.
+
+---
+
+# 32. DEVELOPMENT GUIDELINES
+
+## 32.1 Do Not Build a Static Mockup
+
+Semua tombol, form, menu, filter, chart, dan interaksi harus berfungsi.
+
+Tidak boleh ada:
+
+- Tombol dummy.
+- Menu yang tidak berfungsi.
+- Form tanpa action.
+- Data hardcoded yang dianggap data keuangan asli.
+- Grafik dekoratif yang tidak berdasarkan data.
+- Placeholder yang tidak dijelaskan.
+
+## 32.2 Build in Modules
+
+Pisahkan:
+
+- Components.
+- Pages.
+- Layout.
+- Services.
+- API.
+- Database.
+- Hooks.
+- Types.
+- Utilities.
+- Validation.
+- AI providers.
+
+## 32.3 Reusable Components
+
+Buat reusable components:
+
+- KPI Card.
+- Chart Card.
+- Data Table.
+- Transaction Form.
+- Expense Form.
+- Product Form.
+- Modal.
+- Drawer.
+- Dialog.
+- Date Picker.
+- Filter.
+- Search.
+- Pagination.
+- Toast.
+- Empty State.
+- Loading Skeleton.
+- AI Chat Message.
+- Financial Insight Card.
+
+## 32.4 Clean Code
+
+- TypeScript.
+- Strict typing.
+- Consistent naming.
+- Modular architecture.
+- Reusable logic.
+- Avoid duplicated calculations.
+- Centralized financial calculation functions.
+- Centralized validation.
+- Clean error handling.
+
+---
+
+# 33. DEMO DATA
+
+Sediakan demo data untuk preview dashboard.
+
+Demo data harus jelas ditandai sebagai data contoh.
+
+Contoh:
+
+- Penjualan kopi.
+- Penjualan makanan.
+- Pengeluaran bahan baku.
+- Pengeluaran packaging.
+- Pengeluaran operasional.
+- Produk.
+- HPP.
+
+Demo mode tidak boleh mencampur data demo dengan data real user.
+
+---
+
+# 34. FINAL PRODUCT EXPERIENCE
+
+Ketika user membuka aplikasi, mereka harus langsung memahami:
+
+- Berapa omzet bisnisnya.
+- Berapa pengeluarannya.
+- Berapa estimasi laba.
+- Berapa saldo kas.
+- Produk mana yang paling laku.
+- Pengeluaran terbesar.
+- Apa yang perlu dievaluasi.
+- Apa yang dapat dilakukan selanjutnya.
+
+Aplikasi harus terasa seperti asisten keuangan pribadi untuk bisnis.
+
+Bukan software akuntansi yang rumit.
+
+Bukan spreadsheet yang membosankan.
+
+Bukan dashboard yang hanya berisi grafik.
+
+Melainkan sebuah tools yang membantu pemilik UMKM memahami keuangan dan mengambil keputusan dengan lebih baik.
+
+---
+
+# 35. FINAL DEVELOPMENT INSTRUCTION
+
+Build UMKM Finance & Profit AI as a production-oriented, responsive, modern SaaS web application.
+
+Prioritize functionality, financial accuracy, user experience, security, and maintainability.
+
+Start with the MVP modules and ensure all essential functionality works end-to-end before implementing advanced features.
+
+Do not sacrifice usability for excessive complexity.
+
+The interface must be polished, consistent, and easy for Indonesian business owners who have little or no accounting knowledge.
+
+Use real database-backed functionality wherever required.
+
+Use accurate financial calculation logic.
+
+Use AI only where AI adds meaningful value, and use deterministic backend calculations for financial numbers.
+
+Deliver a fully functional application with a clear architecture, responsive UI, reliable data persistence, and a premium user experience.
+
+**Product Mission:**
+
+"Mempermudah UMKM memahami keuangan bisnis, mengetahui keuntungan sebenarnya, dan mengambil keputusan yang lebih baik melalui teknologi AI."
