@@ -88,10 +88,9 @@ export function AppShell({
     <div className="flex flex-col h-full bg-white border-r border-slate-200">
       <div className="h-16 px-5 border-b border-slate-200 flex items-center gap-3 shrink-0">
         <img
-          src="/assets/aistudio/Membuat_logo_TokoScale_minimalis_6d704382_2K_c8853567.jpg"
+          src="/assets/aistudio/Hilangkan_teks_pada_gambar_38796a77_0f03e86e.jpg"
           alt="Logo TokoScale"
           className="w-8 h-8 rounded-lg object-cover border border-slate-200"
-          referrerPolicy="no-referrer"
         />
         <span className="font-display text-base font-bold text-[#111827] tracking-tight truncate">
           TokoScale

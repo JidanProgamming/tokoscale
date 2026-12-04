@@ -19,66 +19,6 @@ import { useToast } from '../ui/Toast';
 
 type AuthMode = 'login' | 'register' | 'forgot';
 
-function TokoScaleVectorLogo({ className = 'w-11 h-11' }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 64 56"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      {/* Storefront roof & awning */}
-      <path
-        d="M12 22V19L19 9H44L49 16"
-        stroke="#F8FAFC"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M11 22H36"
-        stroke="#F8FAFC"
-        strokeWidth="2.8"
-        strokeLinecap="round"
-      />
-      <path
-        d="M19 9L17 22M27.5 9L27 22M36 9L37 22"
-        stroke="#F8FAFC"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-      />
-      {/* Left store pillar */}
-      <path
-        d="M15 22V42"
-        stroke="#F8FAFC"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-      />
-      {/* Rising emerald bars */}
-      <rect x="23" y="39" width="5.5" height="9" rx="1.2" fill="#10B981" />
-      <rect x="31" y="33" width="5.5" height="15" rx="1.2" fill="#10B981" />
-      <rect x="39" y="27" width="5.5" height="21" rx="1.2" fill="#22C55E" />
-      <rect x="47" y="20" width="5.5" height="28" rx="1.2" fill="#34D399" />
-      {/* Upward growth arrow */}
-      <path
-        d="M12 48L32 28L38 33L55 11"
-        stroke="#34D399"
-        strokeWidth="3.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M47 11H55.5V19.5"
-        stroke="#34D399"
-        strokeWidth="3.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 function IsometricGrowthVisual() {
   return (
     <div className="relative mt-6 hidden sm:block select-none" aria-hidden="true">
@@ -397,7 +337,11 @@ export function LoginPage() {
             <div>
               {/* Brand Header */}
               <div className="flex items-center gap-3.5">
-                <TokoScaleVectorLogo className="w-12 h-11 shrink-0" />
+                <img
+                  src="/assets/aistudio/Hilangkan_teks_pada_gambar_38796a77_0f03e86e.jpg"
+                  alt="Logo TokoScale"
+                  className="w-12 h-12 rounded-xl object-cover border border-emerald-500/30 shadow-sm shrink-0"
+                />
                 <div>
                   <div className="font-display text-2xl sm:text-[26px] font-bold tracking-tight leading-none">
                     <span className="text-white">Toko</span>
