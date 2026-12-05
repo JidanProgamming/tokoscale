@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Bot, MessageSquarePlus, Send, Settings, Trash2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useAppData } from '../context/AppDataContext';
-import { apiRequest } from '../services/api';
+import { askFinancialAssistantSmart } from '../services/aiClient';
 import {
   appendAiMessages,
   buildAiBusinessContext,
@@ -147,18 +147,11 @@ export function AiAssistantPage({ onNavigate }: { onNavigate?: (tab: NavTab) => 
         getAiRuntimeConfig(authUser.id),
       ]);
 
-      const res = await apiRequest<{
-        reply: string;
-        providerUsed: string;
-        modelUsed: string;
-      }>('/api/ai/financial-assistant', {
-        method: 'POST',
-        body: JSON.stringify({
-          question: q,
-          history: existingHistory,
-          context,
-          aiConfig,
-        }),
+      const res = await askFinancialAssistantSmart({
+        question: q,
+        history: existingHistory,
+        context,
+        aiConfig,
       });
 
       const saved = await appendAiMessages(authUser.id, activeConvId, q, q, res.reply);

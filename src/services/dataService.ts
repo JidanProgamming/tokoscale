@@ -23,11 +23,18 @@ import type {
   UserProfile,
 } from '../shared/types';
 
+export interface SavedProviderEntry {
+  baseUrl: string;
+  model: string;
+  apiKey: string;
+}
+
 export interface LocalAiConfigRecord {
   provider: AiProviderId;
   baseUrl: string;
   model: string;
   apiKey: string;
+  providerConfigs?: Partial<Record<AiProviderId, SavedProviderEntry>>;
 }
 
 interface StoredAiConversation extends AiConversationSummary {
@@ -640,21 +647,54 @@ export async function updateBusiness(
         ? restPatch.aiProvider
         : currentAi.provider;
 
-    const nextAi: LocalAiConfigRecord = {
-      provider: nextProvider,
-      baseUrl:
-        restPatch.aiBaseUrl !== undefined
-          ? restPatch.aiBaseUrl.trim()
-          : currentAi.baseUrl,
-      model:
-        restPatch.aiModel !== undefined
-          ? restPatch.aiModel.trim() || AI_PROVIDER_PRESETS[nextProvider].defaultModel
-          : currentAi.model,
-      apiKey: clearAiApiKey
+    const existingMap: Partial<Record<AiProviderId, SavedProviderEntry>> = {
+      ...(currentAi.providerConfigs || {}),
+    };
+    if (currentAi.provider && currentAi.provider !== 'default' && !existingMap[currentAi.provider]) {
+      existingMap[currentAi.provider] = {
+        baseUrl: currentAi.baseUrl || '',
+        model: currentAi.model || AI_PROVIDER_PRESETS[currentAi.provider].defaultModel,
+        apiKey: currentAi.apiKey || '',
+      };
+    }
+
+    const prevForProvider = existingMap[nextProvider];
+    const nextBaseUrl =
+      nextProvider === 'default'
+        ? ''
+        : restPatch.aiBaseUrl !== undefined
+        ? restPatch.aiBaseUrl.trim()
+        : prevForProvider?.baseUrl ?? AI_PROVIDER_PRESETS[nextProvider].defaultBaseUrl;
+
+    const nextModel =
+      restPatch.aiModel !== undefined
+        ? restPatch.aiModel.trim() || AI_PROVIDER_PRESETS[nextProvider].defaultModel
+        : prevForProvider?.model || AI_PROVIDER_PRESETS[nextProvider].defaultModel;
+
+    const nextApiKey =
+      nextProvider === 'default'
+        ? ''
+        : clearAiApiKey
         ? ''
         : typeof aiApiKey === 'string' && aiApiKey.trim()
         ? aiApiKey.trim()
-        : currentAi.apiKey,
+        : prevForProvider?.apiKey ?? '';
+
+    const updatedMap: Partial<Record<AiProviderId, SavedProviderEntry>> = {
+      ...existingMap,
+      [nextProvider]: {
+        baseUrl: nextBaseUrl,
+        model: nextModel,
+        apiKey: nextApiKey,
+      },
+    };
+
+    const nextAi: LocalAiConfigRecord = {
+      provider: nextProvider,
+      baseUrl: nextBaseUrl,
+      model: nextModel,
+      apiKey: nextApiKey,
+      providerConfigs: updatedMap,
     };
 
     const nextBusinessRaw: BusinessProfile = {
@@ -683,11 +723,44 @@ export async function getAiRuntimeConfig(userId: string): Promise<LocalAiConfigR
     };
   }
   const provider: AiProviderId = isValidAiProviderId(cfg.provider) ? cfg.provider : 'default';
+  const entry = cfg.providerConfigs?.[provider];
   return {
     provider,
-    baseUrl: cfg.baseUrl || '',
-    model: cfg.model || AI_PROVIDER_PRESETS[provider].defaultModel,
-    apiKey: cfg.apiKey || '',
+    baseUrl: entry?.baseUrl ?? cfg.baseUrl ?? '',
+    model: entry?.model || cfg.model || AI_PROVIDER_PRESETS[provider].defaultModel,
+    apiKey: entry?.apiKey ?? cfg.apiKey ?? '',
+    providerConfigs: cfg.providerConfigs,
+  };
+}
+
+export async function getSavedAiProviderEntry(
+  userId: string,
+  provider: AiProviderId
+): Promise<{ baseUrl: string; model: string; apiKey: string; apiKeyMasked: string; hasKey: boolean }> {
+  assertUserId(userId);
+  const cfg = await getUserData<LocalAiConfigRecord>(userId, 'aiConfig');
+  const preset = AI_PROVIDER_PRESETS[provider];
+  if (!cfg) {
+    return {
+      baseUrl: preset.defaultBaseUrl,
+      model: preset.defaultModel,
+      apiKey: '',
+      apiKeyMasked: '',
+      hasKey: false,
+    };
+  }
+  const entry =
+    cfg.providerConfigs?.[provider] ??
+    (cfg.provider === provider
+      ? { baseUrl: cfg.baseUrl, model: cfg.model, apiKey: cfg.apiKey }
+      : undefined);
+  const key = (entry?.apiKey || '').trim();
+  return {
+    baseUrl: entry?.baseUrl ?? preset.defaultBaseUrl,
+    model: entry?.model || preset.defaultModel,
+    apiKey: key,
+    apiKeyMasked: key ? maskApiKeyLocal(key) : '',
+    hasKey: Boolean(key),
   };
 }
 
