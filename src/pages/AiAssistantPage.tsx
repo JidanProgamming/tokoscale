@@ -2,15 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Bot, MessageSquarePlus, Send, Settings, Trash2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useAppData } from '../context/AppDataContext';
-import { askFinancialAssistantSmart } from '../services/aiClient';
-import {
-  appendAiMessages,
-  buildAiBusinessContext,
-  deleteAiConversation,
-  getAiConversation,
-  getAiRuntimeConfig,
-  listAiConversations,
-} from '../services/dataService';
+import { apiRequest } from '../services/api';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { useToast } from '../components/ui/Toast';
 import { AI_PROVIDER_PRESETS, isValidAiProviderId } from '../shared/aiProviders';
@@ -66,7 +58,7 @@ function renderProfessionalReply(rawContent: string) {
 }
 
 export function AiAssistantPage({ onNavigate }: { onNavigate?: (tab: NavTab) => void }) {
-  const { authUser, exitDemoMode } = useAuth();
+  const { exitDemoMode } = useAuth();
   const { isDemoMode, business, startDate, endDate } = useAppData();
   const { showToast } = useToast();
 
@@ -85,9 +77,9 @@ export function AiAssistantPage({ onNavigate }: { onNavigate?: (tab: NavTab) => 
   const [deletingConvId, setDeletingConvId] = useState<number | null>(null);
 
   const loadConversations = async () => {
-    if (isDemoMode || !authUser) return;
+    if (isDemoMode) return;
     try {
-      const list = await listAiConversations(authUser.id);
+      const list = await apiRequest<AiConversationSummary[]>('/api/ai/conversations');
       setConversations(list);
     } catch {
       // Ignore silent list errors
@@ -95,19 +87,14 @@ export function AiAssistantPage({ onNavigate }: { onNavigate?: (tab: NavTab) => 
   };
 
   useEffect(() => {
-    void loadConversations();
-  }, [isDemoMode, authUser?.id]);
+    loadConversations();
+  }, [isDemoMode]);
 
   const openConversation = async (convId: number) => {
-    if (!authUser) return;
     setActiveConvId(convId);
     setErrorMsg(null);
     try {
-      const data = await getAiConversation(authUser.id, convId);
-      if (!data) {
-        showToast('Percakapan tidak ditemukan.', 'error');
-        return;
-      }
+      const data = await apiRequest<{ messages: AiChatMessage[] }>(`/api/ai/conversations/${convId}`);
       setMessages(data.messages);
     } catch (err: any) {
       showToast(err.message || 'Gagal membuka percakapan.', 'error');
@@ -122,7 +109,7 @@ export function AiAssistantPage({ onNavigate }: { onNavigate?: (tab: NavTab) => 
 
   const handleSend = async (questionText?: string) => {
     const q = (questionText ?? input).trim();
-    if (!q || sending || isDemoMode || !authUser) return;
+    if (!q || sending || isDemoMode) return;
 
     setErrorMsg(null);
     const tempUserMsg: AiChatMessage = {
@@ -136,28 +123,26 @@ export function AiAssistantPage({ onNavigate }: { onNavigate?: (tab: NavTab) => 
     setSending(true);
 
     try {
-      const existingHistory = activeConvId
-        ? ((await getAiConversation(authUser.id, activeConvId))?.messages ?? []).map((m) => ({
-            role: m.role,
-            content: m.content,
-          }))
-        : [];
-      const [context, aiConfig] = await Promise.all([
-        buildAiBusinessContext(authUser.id, startDate, endDate),
-        getAiRuntimeConfig(authUser.id),
-      ]);
-
-      const res = await askFinancialAssistantSmart({
-        question: q,
-        history: existingHistory,
-        context,
-        aiConfig,
+      const res = await apiRequest<{
+        conversationId: number;
+        reply: string;
+        messages: AiChatMessage[];
+      }>('/api/ai/financial-assistant', {
+        method: 'POST',
+        body: JSON.stringify({
+          question: q,
+          conversationId: activeConvId,
+          startDate,
+          endDate,
+        }),
       });
 
-      const saved = await appendAiMessages(authUser.id, activeConvId, q, q, res.reply);
-      setActiveConvId(saved.conversationId);
-      setMessages((prev) => [...prev.slice(0, -1), ...saved.messages]);
-      await loadConversations();
+      setActiveConvId(res.conversationId);
+      setMessages((prev) => [
+        ...prev.slice(0, -1),
+        ...res.messages,
+      ]);
+      loadConversations();
     } catch (err: any) {
       setErrorMsg(err.message || 'Asisten AI belum dapat menjawab. Silakan coba lagi.');
       setMessages((prev) => prev.slice(0, -1));
@@ -176,7 +161,7 @@ export function AiAssistantPage({ onNavigate }: { onNavigate?: (tab: NavTab) => 
           AI Finance Assistant (Gemini)
         </h2>
         <p className="text-sm text-[#64748B] leading-relaxed">
-          Asisten Keuangan AI menganalisis data transaksi, HPP, penjualan, dan hutang-piutang bisnis Anda secara langsung dari database lokal Anda. Silakan masuk atau daftar akun untuk mulai berkonsultasi dengan AI.
+          Asisten Keuangan AI menganalisis data transaksi, HPP, penjualan, dan hutang-piutang bisnis Anda secara langsung dari database aman. Silakan masuk atau daftar akun untuk mulai berkonsultasi dengan AI.
         </p>
         <button
           type="button"
@@ -364,10 +349,10 @@ export function AiAssistantPage({ onNavigate }: { onNavigate?: (tab: NavTab) => 
         title="Hapus Percakapan?"
         description="Riwayat percakapan ini akan dihapus permanen."
         onConfirm={async () => {
-          if (deletingConvId !== null && authUser) {
-            await deleteAiConversation(authUser.id, deletingConvId);
+          if (deletingConvId !== null) {
+            await apiRequest(`/api/ai/conversations/${deletingConvId}`, { method: 'DELETE' });
             if (activeConvId === deletingConvId) handleNewConversation();
-            await loadConversations();
+            loadConversations();
             showToast('Percakapan dihapus.');
             setDeletingConvId(null);
           }

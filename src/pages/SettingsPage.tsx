@@ -11,12 +11,9 @@ import {
   Trash2,
   XCircle,
 } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
 import { useAppData } from '../context/AppDataContext';
 import { useToast } from '../components/ui/Toast';
-import { testAiProviderConnectionSmart } from '../services/aiClient';
-import { getSavedAiProviderEntry } from '../services/dataService';
-import { normalizeUserBaseUrl } from '../shared/aiEndpoint';
+import { apiRequest } from '../services/api';
 import {
   AI_PROVIDER_LIST,
   AI_PROVIDER_PRESETS,
@@ -33,7 +30,6 @@ interface ConnectionTestResult {
 }
 
 export function SettingsPage() {
-  const { authUser } = useAuth();
   const { isDemoMode, user, business, updateBusiness, updateUser } = useAppData();
   const { showToast } = useToast();
 
@@ -57,9 +53,6 @@ export function SettingsPage() {
   const [aiApiKeyInput, setAiApiKeyInput] = useState('');
   const [showApiKey, setShowApiKey] = useState(false);
   const [clearSavedKey, setClearSavedKey] = useState(false);
-
-  const [savedProviderHasKey, setSavedProviderHasKey] = useState(false);
-  const [savedProviderKeyMasked, setSavedProviderKeyMasked] = useState('');
 
   const [saving, setSaving] = useState(false);
   const [testingAi, setTestingAi] = useState(false);
@@ -89,37 +82,17 @@ export function SettingsPage() {
       setAiModel(business.aiModel || preset.defaultModel);
       setAiApiKeyInput('');
       setClearSavedKey(false);
-      setSavedProviderHasKey(Boolean(business.hasCustomAiApiKey) && savedProvider !== 'default');
-      setSavedProviderKeyMasked(business.aiApiKeyMasked || '');
     }
   }, [user, business]);
 
   const activePreset = AI_PROVIDER_PRESETS[aiProvider];
 
-  const handleSelectProvider = async (nextProvider: AiProviderId) => {
+  const handleSelectProvider = (nextProvider: AiProviderId) => {
     const preset = AI_PROVIDER_PRESETS[nextProvider];
     setAiProvider(nextProvider);
-    setAiApiKeyInput('');
-    setClearSavedKey(false);
-    setTestResult(null);
-
-    if (authUser && !isDemoMode && nextProvider !== 'default') {
-      try {
-        const savedEntry = await getSavedAiProviderEntry(authUser.id, nextProvider);
-        setAiBaseUrl(savedEntry.baseUrl || preset.defaultBaseUrl);
-        setAiModel(savedEntry.model || preset.defaultModel);
-        setSavedProviderHasKey(savedEntry.hasKey);
-        setSavedProviderKeyMasked(savedEntry.apiKeyMasked);
-        return;
-      } catch {
-        // Fallback to preset defaults
-      }
-    }
-
     setAiBaseUrl(preset.defaultBaseUrl);
     setAiModel(preset.defaultModel);
-    setSavedProviderHasKey(false);
-    setSavedProviderKeyMasked('');
+    setTestResult(null);
   };
 
   const handleTestConnection = async () => {
@@ -128,10 +101,7 @@ export function SettingsPage() {
       return;
     }
 
-    const normalizedBase =
-      aiProvider === 'default' ? '' : normalizeUserBaseUrl(aiBaseUrl);
-
-    if (activePreset.requiresBaseUrl && !normalizedBase) {
+    if (activePreset.requiresBaseUrl && !aiBaseUrl.trim()) {
       setTestResult({
         ok: false,
         message: `Base URL untuk ${activePreset.name} wajib diisi sebelum menguji koneksi.`,
@@ -148,7 +118,7 @@ export function SettingsPage() {
     }
 
     const hasEffectiveKey =
-      Boolean(aiApiKeyInput.trim()) || (savedProviderHasKey && !clearSavedKey);
+      Boolean(aiApiKeyInput.trim()) || (Boolean(business?.hasCustomAiApiKey) && !clearSavedKey);
     if (activePreset.requiresApiKey && aiProvider !== 'custom' && !hasEffectiveKey) {
       setTestResult({
         ok: false,
@@ -160,20 +130,23 @@ export function SettingsPage() {
     setTestingAi(true);
     setTestResult(null);
     try {
-      let effectiveKey = aiApiKeyInput.trim();
-      if (!effectiveKey && !clearSavedKey && authUser && aiProvider !== 'default') {
-        const savedEntry = await getSavedAiProviderEntry(authUser.id, aiProvider);
-        effectiveKey = savedEntry.apiKey;
-      }
-      const res = await testAiProviderConnectionSmart({
-        provider: aiProvider,
-        baseUrl: normalizedBase,
-        model: aiModel.trim(),
-        apiKey: effectiveKey,
+      const res = await apiRequest<{
+        ok: true;
+        provider: AiProviderId;
+        providerName: string;
+        model: string;
+        latencyMs: number;
+        replyPreview: string;
+      }>('/api/ai/test-connection', {
+        method: 'POST',
+        body: JSON.stringify({
+          provider: aiProvider,
+          baseUrl: aiBaseUrl.trim(),
+          model: aiModel.trim(),
+          apiKey: aiApiKeyInput.trim(),
+          useSavedKey: !clearSavedKey,
+        }),
       });
-      if (normalizedBase && normalizedBase !== aiBaseUrl) {
-        setAiBaseUrl(normalizedBase);
-      }
       setTestResult({
         ok: true,
         message: `Terhubung ke ${res.providerName} (${res.model})`,
@@ -195,10 +168,7 @@ export function SettingsPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const normalizedBase =
-      aiProvider === 'default' ? '' : normalizeUserBaseUrl(aiBaseUrl);
-
-    if (activePreset.requiresBaseUrl && !normalizedBase) {
+    if (activePreset.requiresBaseUrl && !aiBaseUrl.trim()) {
       showToast(`Base URL untuk ${activePreset.name} wajib diisi.`, 'error');
       return;
     }
@@ -224,15 +194,12 @@ export function SettingsPage() {
           timezone,
           aiStyle,
           aiProvider,
-          aiBaseUrl: normalizedBase,
+          aiBaseUrl: aiProvider === 'default' ? '' : aiBaseUrl.trim(),
           aiModel: aiModel.trim() || activePreset.defaultModel,
           ...(aiApiKeyInput.trim() ? { aiApiKey: aiApiKeyInput.trim() } : {}),
           ...(clearSavedKey && !aiApiKeyInput.trim() ? { clearAiApiKey: true } : {}),
         }),
       ]);
-      if (normalizedBase && normalizedBase !== aiBaseUrl) {
-        setAiBaseUrl(normalizedBase);
-      }
       setAiApiKeyInput('');
       setClearSavedKey(false);
       showToast('Pengaturan bisnis & konfigurasi AI berhasil disimpan.');
@@ -243,7 +210,7 @@ export function SettingsPage() {
     }
   };
 
-  const hasSavedKey = savedProviderHasKey && !clearSavedKey;
+  const hasSavedKey = Boolean(business?.hasCustomAiApiKey) && !clearSavedKey;
 
   return (
     <div className="max-w-3xl space-y-6">
@@ -467,18 +434,12 @@ export function SettingsPage() {
               </label>
               <input
                 id="ai-base-url"
-                type="text"
-                inputMode="url"
+                type="url"
                 disabled={aiProvider === 'default'}
                 value={aiBaseUrl}
                 onChange={(e) => {
                   setAiBaseUrl(e.target.value);
                   setTestResult(null);
-                }}
-                onBlur={() => {
-                  if (aiProvider !== 'default' && aiBaseUrl.trim()) {
-                    setAiBaseUrl(normalizeUserBaseUrl(aiBaseUrl));
-                  }
                 }}
                 placeholder={activePreset.baseUrlPlaceholder}
                 className="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg disabled:bg-slate-50 disabled:text-slate-400"
@@ -569,7 +530,7 @@ export function SettingsPage() {
                   }}
                   placeholder={
                     hasSavedKey && aiProvider !== 'default'
-                      ? `Tersimpan: ${savedProviderKeyMasked} (isi jika ingin mengganti)`
+                      ? `Tersimpan: ${business?.aiApiKeyMasked} (isi jika ingin mengganti)`
                       : activePreset.apiKeyPlaceholder
                   }
                   className="w-full pl-9 pr-10 py-2 text-sm font-mono border border-slate-200 rounded-lg disabled:bg-slate-50 disabled:text-slate-400"
@@ -590,8 +551,8 @@ export function SettingsPage() {
                   {clearSavedKey
                     ? 'API Key tersimpan akan dihapus saat Anda menekan Simpan Pengaturan.'
                     : hasSavedKey
-                    ? `API Key tersimpan di penyimpanan lokal browser (${savedProviderKeyMasked}). Kosongkan jika tidak ingin mengubah.`
-                    : 'API Key disimpan lokal di browser untuk akun dan provider ini.'}
+                    ? `API Key tersimpan terenkripsi di server (${business?.aiApiKeyMasked}). Kosongkan jika tidak ingin mengubah.`
+                    : 'API Key dienkripsi sebelum disimpan di server dan tidak pernah dikirim ulang ke browser.'}
                 </p>
               )}
             </div>

@@ -1,0 +1,179 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Core authenticated user profile stored in Firestore without sensitive PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the account owner.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Profile avatar URL.",
+          "maxLength": 1000
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "description": "Preferred UI language code.",
+          "enum": ["id", "en"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the document was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the document was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document containing owner email, phone, and business contact address.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Owner email address.",
+          "maxLength": 254
+        },
+        "phone": {
+          "type": "string",
+          "description": "Owner or business phone number.",
+          "maxLength": 40
+        },
+        "address": {
+          "type": "string",
+          "description": "Business street address.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the document was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the document was last updated."
+        }
+      },
+      "required": ["ownerUid", "email", "createdAt", "updatedAt"]
+    },
+    "WorkspaceSummary": {
+      "title": "WorkspaceSummary",
+      "description": "Non-secret MSME business workspace profile and AI configuration metadata (never stores API keys).",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the workspace owner.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "businessName": {
+          "type": "string",
+          "description": "Display name of the MSME business.",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "businessType": {
+          "type": "string",
+          "description": "Business model type (e.g., kuliner, retail, jasa).",
+          "maxLength": 80
+        },
+        "businessCategory": {
+          "type": "string",
+          "description": "Business category.",
+          "maxLength": 80
+        },
+        "currency": {
+          "type": "string",
+          "description": "Primary accounting currency.",
+          "enum": ["IDR", "USD", "SGD", "MYR"]
+        },
+        "timezone": {
+          "type": "string",
+          "description": "IANA timezone identifier.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "aiProvider": {
+          "type": "string",
+          "description": "Selected AI provider identifier.",
+          "enum": ["default", "openrouter", "sumopod", "maia", "nararouter", "gemini", "custom"]
+        },
+        "aiStyle": {
+          "type": "string",
+          "description": "AI Finance Assistant response tone.",
+          "enum": ["ringkas", "detail", "santai", "formal", "mendalam"]
+        },
+        "onboardingCompleted": {
+          "type": "boolean",
+          "description": "Whether initial workspace onboarding is finished."
+        },
+        "monthlyRevenueTarget": {
+          "type": "number",
+          "description": "Monthly revenue goal in workspace currency."
+        },
+        "monthlyProfitTarget": {
+          "type": "number",
+          "description": "Monthly net profit goal in workspace currency."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the document was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the document was last updated."
+        }
+      },
+      "required": [
+        "ownerUid",
+        "businessName",
+        "currency",
+        "timezone",
+        "onboardingCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Owner-only user account document keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII subcollection restricted strictly to the verified account owner (docId='contact')."
+    },
+    "/users/{userId}/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/WorkspaceSummary" },
+      "description": "Owner-only MSME business workspace metadata and non-secret AI preferences."
+    }
+  }
+}

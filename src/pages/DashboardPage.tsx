@@ -14,10 +14,8 @@ import {
   YAxis,
 } from 'recharts';
 import { AlertCircle, ArrowRight, Bot, Plus, RefreshCw, Sparkles, TrendingUp } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
 import { useAppData } from '../context/AppDataContext';
 import { apiRequest } from '../services/api';
-import { buildAiBusinessContext } from '../services/dataService';
 import { KpiCard } from '../components/ui/KpiCard';
 import { KpiSkeletonGrid, TableSkeleton } from '../components/ui/Skeletons';
 import { EmptyState } from '../components/ui/EmptyState';
@@ -50,7 +48,6 @@ function getGreetingWIB(): string {
 }
 
 export function DashboardPage({ onNavigate, onQuickAdd }: DashboardPageProps) {
-  const { authUser } = useAuth();
   const { user, dashboard, loading, error, isDemoMode, startDate, endDate, refreshAll } = useAppData();
   const [chartType, setChartType] = useState<'area' | 'bar'>('area');
   const [insights, setInsights] = useState<AiInsightItem[]>([]);
@@ -100,13 +97,11 @@ export function DashboardPage({ onNavigate, onQuickAdd }: DashboardPageProps) {
     setInsightsLoading(true);
     setInsightsError(null);
     try {
-      if (!authUser) return;
-      const context = await buildAiBusinessContext(authUser.id, startDate, endDate);
       const res = await apiRequest<{ hasSufficientData: boolean; insights: AiInsightItem[] }>(
         '/api/ai/business-insight',
         {
           method: 'POST',
-          body: JSON.stringify({ context }),
+          body: JSON.stringify({ startDate, endDate }),
         }
       );
       setInsights(res.insights || []);

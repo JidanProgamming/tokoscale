@@ -86,11 +86,7 @@ export function TransactionModal({
     try {
       const res = await apiRequest<{ category: string }>('/api/ai/suggest-category', {
         method: 'POST',
-        body: JSON.stringify({
-          description,
-          type,
-          categories: availableCategories.map((c) => c.name),
-        }),
+        body: JSON.stringify({ description, type }),
       });
       if (res.category) {
         setCategoryName(res.category);
