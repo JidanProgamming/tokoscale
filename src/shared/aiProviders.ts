@@ -39,14 +39,15 @@ export const AI_PROVIDER_PRESETS: Record<AiProviderId, AiProviderPreset> = {
     id: 'openrouter',
     name: 'OpenRouter',
     shortLabel: 'Multi-Model',
-    description: 'Akses GPT-4o, Claude, Gemini, DeepSeek, dan Llama melalui satu API Key OpenRouter.',
+    description:
+      'Akses GPT, Claude, Gemini, DeepSeek, dan Llama melalui endpoint OpenRouter (openrouter.ai/api/v1).',
     defaultBaseUrl: 'https://openrouter.ai/api/v1',
     defaultModel: 'openai/gpt-4o-mini',
     suggestedModels: [
       'openai/gpt-4o-mini',
-      'google/gemini-2.5-flash',
-      'anthropic/claude-3.5-sonnet',
+      'openrouter/auto',
       'deepseek/deepseek-chat',
+      'anthropic/claude-3.5-sonnet',
       'meta-llama/llama-3.3-70b-instruct',
     ],
     requiresApiKey: true,
@@ -58,13 +59,14 @@ export const AI_PROVIDER_PRESETS: Record<AiProviderId, AiProviderPreset> = {
     id: 'sumopod',
     name: 'Sumopod',
     shortLabel: 'Gateway AI',
-    description: 'Provider AI kompatibel OpenAI dari Sumopod dengan dukungan berbagai model populer.',
+    description:
+      'Gateway AI kompatibel OpenAI dari Sumopod (ai.sumopod.com/v1) dengan dukungan GPT, DeepSeek, dan Claude.',
     defaultBaseUrl: 'https://ai.sumopod.com/v1',
-    defaultModel: 'deepseek-v3',
+    defaultModel: 'gpt-4o-mini',
     suggestedModels: [
-      'deepseek-v3',
       'gpt-4o-mini',
       'gpt-4o',
+      'deepseek-v3',
       'claude-3-5-sonnet',
       'gemini-2.5-flash',
     ],
@@ -77,7 +79,8 @@ export const AI_PROVIDER_PRESETS: Record<AiProviderId, AiProviderPreset> = {
     id: 'maia',
     name: 'Maia Router',
     shortLabel: 'Smart Router',
-    description: 'Router multi-model dari Maia Router dengan pemilihan rute otomatis maupun manual.',
+    description:
+      'Router multi-model dari Maia Router (api.maiarouter.ai/v1) dengan pemilihan rute otomatis maupun manual.',
     defaultBaseUrl: 'https://api.maiarouter.ai/v1',
     defaultModel: 'maia-auto',
     suggestedModels: [
@@ -89,22 +92,23 @@ export const AI_PROVIDER_PRESETS: Record<AiProviderId, AiProviderPreset> = {
     ],
     requiresApiKey: true,
     requiresBaseUrl: true,
-    apiKeyPlaceholder: 'maia-key-...',
+    apiKeyPlaceholder: 'maia-key-... atau sk-...',
     baseUrlPlaceholder: 'https://api.maiarouter.ai/v1',
   },
   nararouter: {
     id: 'nararouter',
     name: 'NaraRouter',
     shortLabel: 'byNara Gateway',
-    description: 'Gateway multi-model NaraRouter kompatibel OpenAI (https://router.bynara.id/v1) dengan rute otomatis maupun manual.',
+    description:
+      'Gateway multi-model NaraRouter kompatibel OpenAI (router.bynara.id/v1) dengan rute model cepat dan hemat.',
     defaultBaseUrl: 'https://router.bynara.id/v1',
-    defaultModel: 'auto/bynara',
+    defaultModel: 'deepseek-v4.1-flash',
     suggestedModels: [
-      'auto/bynara',
+      'deepseek-v4.1-flash',
       'deepseek-v4-flash',
-      'gpt-4o-mini',
-      'claude-3.5-sonnet',
-      'gemini-2.5-flash',
+      'gpt-5.6-luna',
+      'claude-haiku-5.5',
+      'glm-5.3-flash',
     ],
     requiresApiKey: true,
     requiresBaseUrl: true,
@@ -115,7 +119,8 @@ export const AI_PROVIDER_PRESETS: Record<AiProviderId, AiProviderPreset> = {
     id: 'gemini',
     name: 'Google Gemini',
     shortLabel: 'Gemini API',
-    description: 'API resmi Google Gemini menggunakan API Key Anda sendiri atau endpoint proxy Gemini.',
+    description:
+      'API resmi Google Gemini menggunakan API Key Anda sendiri atau endpoint proxy kompatibel Gemini/OpenAI.',
     defaultBaseUrl: 'https://generativelanguage.googleapis.com/v1beta',
     defaultModel: 'gemini-4-hydrogen',
     suggestedModels: [
@@ -133,7 +138,8 @@ export const AI_PROVIDER_PRESETS: Record<AiProviderId, AiProviderPreset> = {
     id: 'custom',
     name: 'Custom Proxy',
     shortLabel: 'Endpoint Kustom',
-    description: 'Hubungkan OpenAI, Groq, LiteLLM, NewAPI, OneAPI, atau reverse proxy AI Anda sendiri.',
+    description:
+      'Hubungkan OpenAI, Groq, LiteLLM, NewAPI, OneAPI, atau reverse proxy AI Anda sendiri.',
     defaultBaseUrl: 'https://api.openai.com/v1',
     defaultModel: 'gpt-4o-mini',
     suggestedModels: [

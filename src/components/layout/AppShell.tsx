@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useAppData } from '../../context/AppDataContext';
+import { useToast } from '../ui/Toast';
 import { DateRangeControl } from '../ui/DateRangeControl';
 import type { NavTab } from '../../shared/types';
 
@@ -54,6 +55,7 @@ export function AppShell({
   children,
 }: AppShellProps) {
   const { logout, exitDemoMode } = useAuth();
+  const { showToast } = useToast();
   const {
     isDemoMode,
     user,
@@ -86,10 +88,9 @@ export function AppShell({
     <div className="flex flex-col h-full bg-white border-r border-slate-200">
       <div className="h-16 px-5 border-b border-slate-200 flex items-center gap-3 shrink-0">
         <img
-          src="/assets/aistudio/Membuat_logo_TokoScale_minimalis_6d704382_2K_c8853567.jpg"
+          src="/assets/aistudio/Hilangkan_teks_pada_gambar_38796a77_0f03e86e.jpg"
           alt="Logo TokoScale"
           className="w-8 h-8 rounded-lg object-cover border border-slate-200"
-          referrerPolicy="no-referrer"
         />
         <span className="font-display text-base font-bold text-[#111827] tracking-tight truncate">
           TokoScale
@@ -150,7 +151,10 @@ export function AppShell({
         ) : (
           <button
             type="button"
-            onClick={logout}
+            onClick={async () => {
+              await logout();
+              showToast('Anda telah keluar dari akun.');
+            }}
             className="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium text-[#64748B] hover:text-[#DC2626] hover:bg-red-50/60 rounded-lg transition-colors text-left whitespace-nowrap"
           >
             <LogOut className="w-4 h-4 shrink-0" />
@@ -347,9 +351,14 @@ export function AppShell({
                   </button>
                   <button
                     type="button"
-                    onClick={() => {
+                    onClick={async () => {
                       setProfileOpen(false);
-                      isDemoMode ? exitDemoMode() : logout();
+                      if (isDemoMode) {
+                        exitDemoMode();
+                      } else {
+                        await logout();
+                        showToast('Anda telah keluar dari akun.');
+                      }
                     }}
                     className="w-full text-left px-3 py-2 text-xs font-medium text-[#DC2626] hover:bg-red-50 rounded-lg"
                   >

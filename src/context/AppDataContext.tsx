@@ -1,7 +1,32 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { useAuth } from './AuthContext';
-import { apiRequest } from '../services/api';
 import { computeDemoSummary, createInitialDemoStore, type DemoStore } from '../services/demoData';
+import {
+  addCategory as idbAddCategory,
+  addDebt as idbAddDebt,
+  addProduct as idbAddProduct,
+  addRecurring as idbAddRecurring,
+  addSale as idbAddSale,
+  addTransaction as idbAddTransaction,
+  changeSaleStatus as idbChangeSaleStatus,
+  clearNotifications as idbClearNotifications,
+  editProduct as idbEditProduct,
+  editTransaction as idbEditTransaction,
+  loadUserWorkspaceSnapshot,
+  markNotificationsRead as idbMarkNotificationsRead,
+  payDebt as idbPayDebt,
+  removeCategory as idbRemoveCategory,
+  removeDebt as idbRemoveDebt,
+  removeHpp as idbRemoveHpp,
+  removeProduct as idbRemoveProduct,
+  removeRecurring as idbRemoveRecurring,
+  removeSale as idbRemoveSale,
+  removeTransaction as idbRemoveTransaction,
+  runRecurringNow as idbRunRecurringNow,
+  saveHpp as idbSaveHpp,
+  updateBusiness as idbUpdateBusiness,
+} from '../services/dataService';
+import { updateUserProfile as idbUpdateUserProfile } from '../services/userService';
 import { resolvePresetRange } from '../components/ui/DateRangeControl';
 import { addDaysISO, calculateHPP, getTodayJakartaISO } from '../shared/finance';
 import type {
@@ -159,6 +184,22 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
   const [payables, setPayables] = useState<DebtRecord[]>([]);
   const [notifications, setNotifications] = useState<NotificationRecord[]>([]);
 
+  const clearState = useCallback(() => {
+    setUser(null);
+    setBusiness(null);
+    setCategories([]);
+    setDashboard(null);
+    setTransactions([]);
+    setProducts([]);
+    setSales([]);
+    setRecurringExpenses([]);
+    setHppCalculations([]);
+    setReceivables([]);
+    setPayables([]);
+    setNotifications([]);
+    setError(null);
+  }, []);
+
   const syncFromDemo = useCallback(
     (store: DemoStore, sDate: string, eDate: string) => {
       const summary = computeDemoSummary(store, sDate, eDate);
@@ -184,61 +225,49 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       return;
     }
     if (!authUser) {
-      setUser(null);
-      setBusiness(null);
-      setDashboard(null);
+      clearState();
       return;
     }
 
     setLoading(true);
     setError(null);
     try {
-      const qs = `startDate=${encodeURIComponent(startDate)}&endDate=${encodeURIComponent(endDate)}`;
-      const [meRes, dashRes, txRes, prodRes, salesRes, recExpRes, hppRes, recRes, payRes] =
-        await Promise.all([
-          apiRequest<{
-            user: UserProfile;
-            business: BusinessProfile;
-            categories: TransactionCategory[];
-            notifications: NotificationRecord[];
-          }>('/api/me'),
-          apiRequest<DashboardSummary>(`/api/dashboard/summary?${qs}`),
-          apiRequest<TransactionRecord[]>('/api/transactions'),
-          apiRequest<ProductRecord[]>(`/api/products?${qs}`),
-          apiRequest<SaleRecord[]>('/api/sales'),
-          apiRequest<RecurringExpenseRecord[]>('/api/recurring-expenses'),
-          apiRequest<HppCalculationRecord[]>('/api/hpp'),
-          apiRequest<DebtRecord[]>('/api/receivables'),
-          apiRequest<DebtRecord[]>('/api/payables'),
-        ]);
-
-      setUser(meRes.user);
-      setBusiness(meRes.business);
-      setCategories(meRes.categories);
-      setNotifications(meRes.notifications);
-      setDashboard(dashRes);
-      setTransactions(txRes);
-      setProducts(prodRes);
-      setSales(salesRes);
-      setRecurringExpenses(recExpRes);
-      setHppCalculations(hppRes);
-      setReceivables(recRes);
-      setPayables(payRes);
+      const snap = await loadUserWorkspaceSnapshot(
+        authUser.id,
+        startDate,
+        endDate,
+        authUser.email,
+        authUser.displayName
+      );
+      setUser(snap.user);
+      setBusiness(snap.business);
+      setCategories(snap.categories);
+      setDashboard(snap.dashboard);
+      setTransactions(snap.transactions);
+      setProducts(snap.products);
+      setSales(snap.sales);
+      setRecurringExpenses(snap.recurringExpenses);
+      setHppCalculations(snap.hppCalculations);
+      setReceivables(snap.receivables);
+      setPayables(snap.payables);
+      setNotifications(snap.notifications);
     } catch (err: any) {
-      console.error('Failed to refresh data:', err);
-      setError(err.message || 'Gagal memuat data bisnis.');
+      console.error('Failed to load IndexedDB workspace:', err);
+      setError(err.message || 'Gagal memuat data bisnis dari penyimpanan lokal.');
     } finally {
       setLoading(false);
     }
-  }, [isDemoMode, authUser, startDate, endDate, demoStore, syncFromDemo]);
+  }, [isDemoMode, authUser, startDate, endDate, demoStore, syncFromDemo, clearState]);
 
   useEffect(() => {
     if (isDemoMode) {
       syncFromDemo(demoStore, startDate, endDate);
     } else if (authUser) {
-      refreshAll();
+      void refreshAll();
+    } else {
+      clearState();
     }
-  }, [isDemoMode, authUser, startDate, endDate]);
+  }, [isDemoMode, authUser?.id, startDate, endDate]);
 
   const setDateRange = (preset: DateRangePreset, s: string, e: string) => {
     setDatePreset(preset);
@@ -252,6 +281,13 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       syncFromDemo(next, startDate, endDate);
       return next;
     });
+  };
+
+  const requireActiveUserId = (): string => {
+    if (!authUser?.id) {
+      throw new Error('Sesi tidak aktif. Silakan masuk kembali.');
+    }
+    return authUser.id;
   };
 
   const updateBusiness = async (
@@ -274,10 +310,8 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       });
       return updated;
     }
-    const updated = await apiRequest<BusinessProfile>('/api/business', {
-      method: 'PUT',
-      body: JSON.stringify(patch),
-    });
+    const uid = requireActiveUserId();
+    const updated = await idbUpdateBusiness(uid, patch);
     setBusiness(updated);
     await refreshAll();
     return updated;
@@ -288,10 +322,8 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       updateDemo((prev) => ({ ...prev, user: { ...prev.user, ...patch } }));
       return;
     }
-    const updated = await apiRequest<UserProfile>('/api/user', {
-      method: 'PUT',
-      body: JSON.stringify(patch),
-    });
+    const uid = requireActiveUserId();
+    const updated = await idbUpdateUserProfile(uid, patch);
     setUser(updated);
   };
 
@@ -331,7 +363,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       });
       return;
     }
-    await apiRequest('/api/transactions', { method: 'POST', body: JSON.stringify(input) });
+    await idbAddTransaction(requireActiveUserId(), input);
     await refreshAll();
   };
 
@@ -343,7 +375,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       }));
       return;
     }
-    await apiRequest(`/api/transactions/${id}`, { method: 'PUT', body: JSON.stringify(patch) });
+    await idbEditTransaction(requireActiveUserId(), id, patch);
     await refreshAll();
   };
 
@@ -355,7 +387,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       }));
       return;
     }
-    await apiRequest(`/api/transactions/${id}`, { method: 'DELETE' });
+    await idbRemoveTransaction(requireActiveUserId(), id);
     await refreshAll();
   };
 
@@ -370,7 +402,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       }));
       return;
     }
-    await apiRequest('/api/categories', { method: 'POST', body: JSON.stringify({ name, type, color }) });
+    await idbAddCategory(requireActiveUserId(), name, type, color);
     await refreshAll();
   };
 
@@ -382,7 +414,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       }));
       return;
     }
-    await apiRequest(`/api/categories/${id}`, { method: 'DELETE' });
+    await idbRemoveCategory(requireActiveUserId(), id);
     await refreshAll();
   };
 
@@ -411,7 +443,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       }));
       return;
     }
-    await apiRequest('/api/products', { method: 'POST', body: JSON.stringify(input) });
+    await idbAddProduct(requireActiveUserId(), input);
     await refreshAll();
   };
 
@@ -423,7 +455,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       }));
       return;
     }
-    await apiRequest(`/api/products/${id}`, { method: 'PUT', body: JSON.stringify(patch) });
+    await idbEditProduct(requireActiveUserId(), id, patch);
     await refreshAll();
   };
 
@@ -435,7 +467,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       }));
       return;
     }
-    await apiRequest(`/api/products/${id}`, { method: 'DELETE' });
+    await idbRemoveProduct(requireActiveUserId(), id);
     await refreshAll();
   };
 
@@ -525,7 +557,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       });
       return;
     }
-    await apiRequest('/api/sales', { method: 'POST', body: JSON.stringify(input) });
+    await idbAddSale(requireActiveUserId(), input);
     await refreshAll();
   };
 
@@ -537,7 +569,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       }));
       return;
     }
-    await apiRequest(`/api/sales/${id}`, { method: 'PUT', body: JSON.stringify({ paymentStatus: status }) });
+    await idbChangeSaleStatus(requireActiveUserId(), id, status);
     await refreshAll();
   };
 
@@ -550,7 +582,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       }));
       return;
     }
-    await apiRequest(`/api/sales/${id}`, { method: 'DELETE' });
+    await idbRemoveSale(requireActiveUserId(), id);
     await refreshAll();
   };
 
@@ -588,7 +620,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       }));
       return;
     }
-    await apiRequest('/api/recurring-expenses', { method: 'POST', body: JSON.stringify(input) });
+    await idbAddRecurring(requireActiveUserId(), input);
     await refreshAll();
   };
 
@@ -629,7 +661,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       });
       return { generatedCount: count };
     }
-    const res = await apiRequest<{ generatedCount: number }>('/api/recurring-expenses/run', { method: 'POST' });
+    const res = await idbRunRecurringNow(requireActiveUserId());
     await refreshAll();
     return res;
   };
@@ -642,7 +674,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       }));
       return;
     }
-    await apiRequest(`/api/recurring-expenses/${id}`, { method: 'DELETE' });
+    await idbRemoveRecurring(requireActiveUserId(), id);
     await refreshAll();
   };
 
@@ -703,10 +735,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       });
       return rec;
     }
-    const saved = await apiRequest<HppCalculationRecord>('/api/hpp/save', {
-      method: 'POST',
-      body: JSON.stringify(input),
-    });
+    const saved = await idbSaveHpp(requireActiveUserId(), input);
     await refreshAll();
     return saved;
   };
@@ -719,7 +748,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       }));
       return;
     }
-    await apiRequest(`/api/hpp/${id}`, { method: 'DELETE' });
+    await idbRemoveHpp(requireActiveUserId(), id);
     await refreshAll();
   };
 
@@ -756,8 +785,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       }));
       return;
     }
-    const endpoint = kind === 'receivable' ? '/api/receivables' : '/api/payables';
-    await apiRequest(endpoint, { method: 'POST', body: JSON.stringify(input) });
+    await idbAddDebt(requireActiveUserId(), kind, input);
     await refreshAll();
   };
 
@@ -825,9 +853,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       });
       return;
     }
-    const endpoint =
-      kind === 'receivable' ? `/api/receivables/${id}/payments` : `/api/payables/${id}/payments`;
-    await apiRequest(endpoint, { method: 'POST', body: JSON.stringify(input) });
+    await idbPayDebt(requireActiveUserId(), kind, id, input);
     await refreshAll();
   };
 
@@ -840,8 +866,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       }));
       return;
     }
-    const endpoint = kind === 'receivable' ? `/api/receivables/${id}` : `/api/payables/${id}`;
-    await apiRequest(endpoint, { method: 'DELETE' });
+    await idbRemoveDebt(requireActiveUserId(), kind, id);
     await refreshAll();
   };
 
@@ -853,7 +878,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       }));
       return;
     }
-    await apiRequest('/api/notifications/read-all', { method: 'POST' });
+    await idbMarkNotificationsRead(requireActiveUserId());
     setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
   };
 
@@ -862,8 +887,8 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       updateDemo((prev) => ({ ...prev, notifications: [] }));
       return;
     }
-    await apiRequest('/api/notifications', { method: 'DELETE' });
-    setNotifications([]);
+    await idbClearNotifications(requireActiveUserId());
+    setNotifications((prev) => prev.filter((n) => n.id < 0));
   };
 
   return (

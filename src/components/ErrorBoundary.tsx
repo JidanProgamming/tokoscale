@@ -20,7 +20,7 @@ export class ErrorBoundary extends React.Component<
       const parsed = JSON.parse(error.message);
       if (parsed && typeof parsed.error === 'string') {
         if (parsed.error.toLowerCase().includes('permission')) {
-          readable = 'Akses data Firebase ditolak atau sesi otentikasi perlu diperbarui.';
+          readable = 'Akses data ditolak atau sesi otentikasi perlu diperbarui.';
         } else {
           readable = parsed.error;
         }

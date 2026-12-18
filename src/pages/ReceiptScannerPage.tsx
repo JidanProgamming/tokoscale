@@ -3,12 +3,13 @@ import { AlertTriangle, CheckCircle2, ScanLine, Trash2, Upload } from 'lucide-re
 import { useAuth } from '../context/AuthContext';
 import { useAppData } from '../context/AppDataContext';
 import { apiRequest } from '../services/api';
+import { approveReceiptDraft, saveReceiptDraft } from '../services/dataService';
 import { useToast } from '../components/ui/Toast';
 import { formatIDR, getTodayJakartaISO } from '../shared/finance';
 import type { ParsedReceiptDraft } from '../shared/types';
 
 export function ReceiptScannerPage() {
-  const { exitDemoMode } = useAuth();
+  const { authUser, exitDemoMode } = useAuth();
   const { isDemoMode, categories, refreshAll } = useAppData();
   const { showToast } = useToast();
 
@@ -57,7 +58,7 @@ export function ReceiptScannerPage() {
   };
 
   const handleScan = async () => {
-    if (!base64Payload) return;
+    if (!base64Payload || !authUser) return;
     setScanning(true);
     try {
       const parsed = await apiRequest<ParsedReceiptDraft>('/api/ai/receipt-parser', {
@@ -66,9 +67,17 @@ export function ReceiptScannerPage() {
           imageBase64: base64Payload,
           mimeType,
           fileName,
+          expenseCategories: expenseCategories.map((c) => c.name),
         }),
       });
-      setDraft(parsed);
+      const savedDraft = await saveReceiptDraft(authUser.id, {
+        fileName: fileName || 'nota.jpg',
+        mimeType,
+        ocrText: parsed.rawText || '',
+        parsedData: parsed,
+        confidence: parsed.confidence,
+      });
+      setDraft({ ...parsed, receiptId: savedDraft.id });
       setStoreName(parsed.storeName || '');
       setDescription(
         parsed.storeName
@@ -108,18 +117,16 @@ export function ReceiptScannerPage() {
     }
     setSaving(true);
     try {
-      await apiRequest(`/api/receipts/${draft.receiptId}/approve`, {
-        method: 'POST',
-        body: JSON.stringify({
-          description: description.trim() || 'Belanja Nota',
-          storeName: storeName.trim(),
-          transactionDate: txDate,
-          amount: numAmount,
-          categoryName,
-          paymentMethod,
-          receiptNumber: draft.receiptNumber || '',
-          notes,
-        }),
+      if (!authUser) return;
+      await approveReceiptDraft(authUser.id, draft.receiptId, {
+        description: description.trim() || 'Belanja Nota',
+        storeName: storeName.trim(),
+        transactionDate: txDate,
+        amount: numAmount,
+        categoryName,
+        paymentMethod,
+        receiptNumber: draft.receiptNumber || '',
+        notes,
       });
       showToast('Transaksi dari nota berhasil disimpan.');
       setDraft(null);
@@ -142,7 +149,7 @@ export function ReceiptScannerPage() {
         </div>
         <h2 className="font-display text-xl font-bold text-[#111827]">Scan Nota Belanja (OCR AI)</h2>
         <p className="text-sm text-[#64748B]">
-          Unggah foto nota atau struk supplier dan biarkan AI mengekstrak daftar belanja, tanggal, dan total biaya menjadi draft transaksi. Masuk atau daftar akun terlebih dahulu untuk menggunakan fitur OCR.
+          Unggah foto nota atau struk supplier dan biarkan Gemini Vision mengekstrak daftar belanja, tanggal, dan total biaya menjadi draft transaksi. Masuk atau daftar akun terlebih dahulu untuk menggunakan fitur OCR.
         </p>
         <button
           type="button"

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { AppDataProvider, useAppData } from './context/AppDataContext';
 import { ToastProvider } from './components/ui/Toast';
-import { LoginPage } from './components/auth/LoginPage';
+import { AuthGuard } from './components/auth/AuthGuard';
 import { OnboardingWizard } from './components/auth/OnboardingWizard';
 import { AppShell } from './components/layout/AppShell';
 import { TransactionModal } from './components/transactions/TransactionModal';
@@ -22,27 +22,12 @@ import { SettingsPage } from './pages/SettingsPage';
 import type { NavTab } from './shared/types';
 
 function TokoScaleRouter() {
-  const { authUser, authLoading, isDemoMode } = useAuth();
+  const { authUser, logout } = useAuth();
   const { business, loading, error, refreshAll } = useAppData();
 
   const [activeTab, setActiveTab] = useState<NavTab>('dashboard');
   const [txCategoryFilter, setTxCategoryFilter] = useState<string>('all');
   const [quickTxOpen, setQuickTxOpen] = useState(false);
-
-  if (authLoading) {
-    return (
-      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-6">
-        <div className="text-center space-y-2">
-          <div className="w-8 h-8 border-2 border-[#166534] border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-sm font-medium text-[#64748B]">Memuat TokoScale...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!authUser && !isDemoMode) {
-    return <LoginPage />;
-  }
 
   if (authUser && loading && !business) {
     return (
@@ -60,13 +45,22 @@ function TokoScaleRouter() {
       <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-6">
         <div className="bg-white border border-slate-200 rounded-xl p-6 max-w-md w-full text-center space-y-3">
           <p className="text-sm font-semibold text-[#DC2626]">{error}</p>
-          <button
-            type="button"
-            onClick={refreshAll}
-            className="px-4 py-2 text-xs font-semibold text-white bg-[#166534] rounded-lg"
-          >
-            Coba Lagi
-          </button>
+          <div className="flex items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={refreshAll}
+              className="px-4 py-2 text-xs font-semibold text-white bg-[#166534] rounded-lg"
+            >
+              Coba Lagi
+            </button>
+            <button
+              type="button"
+              onClick={logout}
+              className="px-4 py-2 text-xs font-semibold text-[#64748B] bg-slate-100 rounded-lg"
+            >
+              Keluar
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -129,12 +123,14 @@ function TokoScaleRouter() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <ToastProvider>
+    <ToastProvider>
+      <AuthProvider>
         <AppDataProvider>
-          <TokoScaleRouter />
+          <AuthGuard>
+            <TokoScaleRouter />
+          </AuthGuard>
         </AppDataProvider>
-      </ToastProvider>
-    </AuthProvider>
+      </AuthProvider>
+    </ToastProvider>
   );
 }

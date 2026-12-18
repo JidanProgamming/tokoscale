@@ -28,7 +28,13 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
   const [step, setStep] = useState(1);
   const [saving, setSaving] = useState(false);
 
-  const [businessName, setBusinessName] = useState(business?.businessName || '');
+  const defaultInitialName =
+    business?.onboardingCompleted
+      ? business.businessName
+      : business?.businessName === 'Bisnis Saya' || business?.businessName === 'Usaha Pemilik Bisnis'
+      ? ''
+      : business?.businessName || '';
+  const [businessName, setBusinessName] = useState(defaultInitialName);
   const [businessType, setBusinessType] = useState(business?.businessType || 'UMKM');
   const [businessCategory, setBusinessCategory] = useState(
     business?.businessCategory || 'Makanan & Minuman'
@@ -96,10 +102,9 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
         <div className="flex items-center justify-between gap-4 pb-5 border-b border-slate-100">
           <div className="flex items-center gap-3">
             <img
-              src="/assets/aistudio/Membuat_logo_TokoScale_minimalis_6d704382_2K_c8853567.jpg"
+              src="/assets/aistudio/Hilangkan_teks_pada_gambar_38796a77_0f03e86e.jpg"
               alt="TokoScale"
               className="w-9 h-9 rounded-lg object-cover border border-slate-200"
-              referrerPolicy="no-referrer"
             />
             <div>
               <h1 className="font-display text-lg font-bold text-[#111827]">

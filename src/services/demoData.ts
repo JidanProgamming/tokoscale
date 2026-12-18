@@ -27,6 +27,77 @@ export interface DemoStore {
   notifications: NotificationRecord[];
 }
 
+export function createEmptyWorkspaceStore(workspaceId = 'default'): DemoStore {
+  const today = getTodayJakartaISO();
+
+  const user: UserProfile = {
+    id: 0,
+    uid: `ws-${workspaceId}`,
+    email: '',
+    fullName: 'Pemilik Bisnis',
+    photoUrl: '',
+    preferredLanguage: 'id',
+  };
+
+  const business: BusinessProfile = {
+    id: 0,
+    userId: 0,
+    businessName: '',
+    businessType: 'UMKM',
+    businessCategory: 'Makanan & Minuman',
+    description: '',
+    logoUrl: '',
+    phone: '',
+    email: '',
+    address: '',
+    initialBalance: 0,
+    monthlyRevenueTarget: 0,
+    monthlyProfitTarget: 0,
+    startDate: today,
+    currency: 'IDR',
+    timezone: 'Asia/Jakarta',
+    defaultReportPeriod: '30d',
+    recordingMethod: 'cash',
+    aiStyle: 'ringkas',
+    aiProvider: 'default',
+    aiBaseUrl: '',
+    aiModel: 'gemini-4-hydrogen',
+    hasCustomAiApiKey: false,
+    aiApiKeyMasked: '',
+    onboardingCompleted: false,
+  };
+
+  const categories: TransactionCategory[] = [
+    { id: 1, businessId: 0, name: 'Penjualan Produk', type: 'income', color: '#166534', icon: 'shopping-bag', isDefault: true },
+    { id: 2, businessId: 0, name: 'Penjualan Jasa', type: 'income', color: '#15803D', icon: 'briefcase', isDefault: true },
+    { id: 3, businessId: 0, name: 'Pendapatan Lainnya', type: 'income', color: '#0F766E', icon: 'wallet', isDefault: true },
+    { id: 4, businessId: 0, name: 'Bahan Baku', type: 'expense', color: '#DC2626', icon: 'package', isDefault: true },
+    { id: 5, businessId: 0, name: 'Packaging', type: 'expense', color: '#D97706', icon: 'box', isDefault: true },
+    { id: 6, businessId: 0, name: 'Operasional', type: 'expense', color: '#EA580C', icon: 'settings', isDefault: true },
+    { id: 7, businessId: 0, name: 'Marketing', type: 'expense', color: '#2563EB', icon: 'megaphone', isDefault: true },
+    { id: 8, businessId: 0, name: 'Sewa', type: 'expense', color: '#4F46E5', icon: 'home', isDefault: true },
+    { id: 9, businessId: 0, name: 'Listrik', type: 'expense', color: '#CA8A04', icon: 'zap', isDefault: true },
+    { id: 10, businessId: 0, name: 'Internet', type: 'expense', color: '#0891B2', icon: 'wifi', isDefault: true },
+    { id: 11, businessId: 0, name: 'Transportasi', type: 'expense', color: '#7C3AED', icon: 'truck', isDefault: true },
+    { id: 12, businessId: 0, name: 'Gaji', type: 'expense', color: '#0284C7', icon: 'users', isDefault: true },
+    { id: 13, businessId: 0, name: 'Lainnya', type: 'expense', color: '#64748B', icon: 'tag', isDefault: true },
+  ];
+
+  return {
+    user,
+    business,
+    categories,
+    products: [],
+    transactions: [],
+    sales: [],
+    recurringExpenses: [],
+    hppCalculations: [],
+    receivables: [],
+    payables: [],
+    notifications: [],
+  };
+}
+
 export function createInitialDemoStore(): DemoStore {
   const today = getTodayJakartaISO();
   const d = (offset: number) => addDaysISO(today, offset);
@@ -503,6 +574,6 @@ export function computeDemoSummary(store: DemoStore, startDate: string, endDate:
     expenseBreakdown,
     recentTransactions: store.transactions.slice(0, 8),
     productPerformance,
-    hasSufficientData: true,
+    hasSufficientData: store.transactions.length >= 2,
   };
 }
