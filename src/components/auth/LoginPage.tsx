@@ -181,6 +181,7 @@ function IsometricGrowthVisual() {
 export function LoginPage() {
   const {
     signInWithEmail,
+    signInWithGoogle,
     registerWithEmail,
     resetPassword,
     clearAuthError,
@@ -194,10 +195,10 @@ export function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [rememberMe, setRememberMe] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [googleSubmitting, setGoogleSubmitting] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
@@ -222,36 +223,26 @@ export function LoginPage() {
       return;
     }
 
-    if (password.length < 6) {
-      const msg = 'Kata sandi minimal 6 karakter.';
-      setLocalError(msg);
-      showToast(msg, 'error');
-      return;
-    }
-
     if (mode === 'forgot') {
-      if (password !== confirmPassword) {
-        const msg = 'Konfirmasi kata sandi baru tidak cocok.';
-        setLocalError(msg);
-        showToast(msg, 'error');
-        return;
-      }
       setSubmitting(true);
       try {
-        const ok = await resetPassword(trimmedEmail, password, confirmPassword);
+        const ok = await resetPassword(trimmedEmail, '', '');
         if (ok) {
-          const msg = `Kata sandi untuk ${trimmedEmail} berhasil diperbarui. Silakan masuk menggunakan kata sandi baru Anda.`;
-          setSuccessMessage(msg);
-          showToast('Kata sandi berhasil diperbarui.');
-          setPassword('');
-          setConfirmPassword('');
-          setMode('login');
+          setSuccessMessage('Jika email terdaftar, tautan pemulihan kata sandi akan dikirim. Periksa kotak masuk Anda.');
+          showToast('Permintaan pemulihan kata sandi diproses.');
         } else {
-          showToast('Gagal mengatur ulang kata sandi.', 'error');
+          showToast('Tautan pemulihan tidak dapat dikirim.', 'error');
         }
       } finally {
         setSubmitting(false);
       }
+      return;
+    }
+
+    if (password.length < 6) {
+      const msg = 'Kata sandi minimal 6 karakter.';
+      setLocalError(msg);
+      showToast(msg, 'error');
       return;
     }
 
@@ -272,7 +263,9 @@ export function LoginPage() {
       try {
         const ok = await registerWithEmail(fullName.trim(), trimmedEmail, password, confirmPassword);
         if (ok) {
-          showToast('Pendaftaran akun berhasil! Selamat datang di TokoScale.');
+          const message = 'Pendaftaran berhasil. Jika konfirmasi email aktif, periksa email Anda untuk mengaktifkan akun.';
+          setSuccessMessage(message);
+          showToast('Pendaftaran akun berhasil.');
         } else {
           showToast('Pendaftaran gagal. Periksa kembali data Anda.', 'error');
         }
@@ -284,7 +277,7 @@ export function LoginPage() {
 
     setSubmitting(true);
     try {
-      const ok = await signInWithEmail(trimmedEmail, password, rememberMe);
+      const ok = await signInWithEmail(trimmedEmail, password);
       if (ok) {
         showToast('Berhasil masuk. Selamat datang kembali!');
       } else {
@@ -405,7 +398,7 @@ export function LoginPage() {
             <div className="hidden lg:flex items-center justify-between gap-4 mt-4 pt-2 text-xs text-slate-300/80">
               <div className="inline-flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#10B981] shrink-0" />
-                <span>Akun &amp; Database Tersimpan Lokal (IndexedDB)</span>
+                <span>Akun &amp; Data Bisnis Tersimpan Aman</span>
               </div>
               <button
                 type="button"
@@ -483,7 +476,7 @@ export function LoginPage() {
                     ? 'Masuk ke akun TokoScale Anda'
                     : mode === 'register'
                     ? 'Mulai kelola keuangan bisnis Anda secara gratis'
-                    : 'Masukkan email dan kata sandi baru untuk akun lokal Anda'}
+                    : 'Masukkan email untuk menerima tautan pemulihan kata sandi'}
                 </p>
               </div>
 
@@ -551,12 +544,12 @@ export function LoginPage() {
                   </div>
                 </div>
 
-                <div>
+                {mode !== 'forgot' && <div>
                   <label
                     htmlFor="auth-password"
                     className="block text-sm font-semibold text-[#111827] mb-1.5"
                   >
-                    {mode === 'forgot' ? 'Kata Sandi Baru' : 'Kata Sandi'}
+                    Kata Sandi
                   </label>
                   <div className="relative">
                     <Lock className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -566,7 +559,7 @@ export function LoginPage() {
                       autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder={mode === 'forgot' ? 'Masukkan kata sandi baru' : 'Masukkan kata sandi Anda'}
+                      placeholder="Masukkan kata sandi Anda"
                       className="w-full h-11 pl-10 pr-11 text-sm text-[#111827] placeholder:text-[#94A3B8] bg-[#F4F7FA] border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-[#059669] focus:ring-2 focus:ring-emerald-500/20 transition-all"
                     />
                     <button
@@ -578,15 +571,15 @@ export function LoginPage() {
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
                   </div>
-                </div>
+                </div>}
 
-                {(mode === 'register' || mode === 'forgot') && (
+                {mode === 'register' && (
                   <div>
                     <label
                       htmlFor="auth-confirm-password"
                       className="block text-sm font-semibold text-[#111827] mb-1.5"
                     >
-                      {mode === 'forgot' ? 'Konfirmasi Kata Sandi Baru' : 'Konfirmasi Kata Sandi'}
+                      Konfirmasi Kata Sandi
                     </label>
                     <div className="relative">
                       <Lock className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -620,19 +613,7 @@ export function LoginPage() {
                 )}
 
                 {mode === 'login' && (
-                  <div className="flex items-center justify-between pt-0.5">
-                    <label className="inline-flex items-center gap-2 cursor-pointer select-none">
-                      <input
-                        type="checkbox"
-                        checked={rememberMe}
-                        onChange={(e) => setRememberMe(e.target.checked)}
-                        className="w-4 h-4 rounded border-slate-300 text-[#059669] accent-[#059669] focus:ring-emerald-500"
-                      />
-                      <span className="text-xs sm:text-sm font-medium text-[#334155]">
-                        Ingat saya
-                      </span>
-                    </label>
-
+                  <div className="flex justify-end pt-0.5">
                     <button
                       type="button"
                       onClick={() => switchMode('forgot')}
@@ -659,9 +640,32 @@ export function LoginPage() {
                     ? 'Masuk'
                     : mode === 'register'
                     ? 'Daftar Sekarang'
-                    : 'Simpan Kata Sandi Baru'}
+                    : 'Kirim Tautan Pemulihan'}
                 </button>
               </form>
+
+              {mode !== 'forgot' && (
+                <>
+                  <div className="my-4 flex items-center gap-3" aria-hidden="true">
+                    <span className="h-px flex-1 bg-slate-200" />
+                    <span className="text-xs text-slate-500">atau</span>
+                    <span className="h-px flex-1 bg-slate-200" />
+                  </div>
+                  <button
+                    type="button"
+                    disabled={googleSubmitting || submitting}
+                    onClick={async () => {
+                      setGoogleSubmitting(true);
+                      const ok = await signInWithGoogle();
+                      if (!ok) setGoogleSubmitting(false);
+                    }}
+                    className="w-full h-11 rounded-full border border-slate-300 bg-white text-sm font-semibold text-[#111827] hover:bg-slate-50 transition-colors inline-flex items-center justify-center gap-3 disabled:opacity-60"
+                  >
+                    {googleSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <span aria-hidden="true" className="font-bold text-base">G</span>}
+                    Lanjutkan dengan Google
+                  </button>
+                </>
+              )}
 
               {mode !== 'forgot' && (
                 <>

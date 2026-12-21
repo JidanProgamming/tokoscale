@@ -25,7 +25,7 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
       <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-6">
         <div className="text-center space-y-2">
           <div className="w-8 h-8 border-2 border-[#166534] border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-sm font-medium text-[#64748B]">Memeriksa sesi lokal TokoScale...</p>
+          <p className="text-sm font-medium text-[#64748B]">Memeriksa sesi akun Anda...</p>
         </div>
       </div>
     );

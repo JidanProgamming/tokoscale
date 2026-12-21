@@ -280,7 +280,7 @@ export async function initializeUserWorkspace(
         {
           id: 1,
           title: 'Selamat datang di TokoScale',
-          description: 'Akun dan data bisnis Anda tersimpan lokal dan terisolasi di IndexedDB browser.',
+          description: 'Akun dan data bisnis Anda tersimpan aman dan hanya dapat diakses oleh akun Anda.',
           type: 'info',
           isRead: false,
           createdAt: new Date().toISOString(),
