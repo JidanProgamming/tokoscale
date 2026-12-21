@@ -3,6 +3,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { AppDataProvider, useAppData } from './context/AppDataContext';
 import { ToastProvider } from './components/ui/Toast';
 import { AuthGuard } from './components/auth/AuthGuard';
+import { PasswordRecoveryPage } from './components/auth/PasswordRecoveryPage';
 import { OnboardingWizard } from './components/auth/OnboardingWizard';
 import { AppShell } from './components/layout/AppShell';
 import { TransactionModal } from './components/transactions/TransactionModal';
@@ -22,12 +23,14 @@ import { SettingsPage } from './pages/SettingsPage';
 import type { NavTab } from './shared/types';
 
 function TokoScaleRouter() {
-  const { authUser, logout } = useAuth();
+  const { authUser, logout, isPasswordRecovery } = useAuth();
   const { business, loading, error, refreshAll } = useAppData();
 
   const [activeTab, setActiveTab] = useState<NavTab>('dashboard');
   const [txCategoryFilter, setTxCategoryFilter] = useState<string>('all');
   const [quickTxOpen, setQuickTxOpen] = useState(false);
+
+  if (isPasswordRecovery) return <PasswordRecoveryPage />;
 
   if (authUser && loading && !business) {
     return (

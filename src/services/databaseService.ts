@@ -1,3 +1,5 @@
+import { supabase } from './supabaseClient';
+
 // Modular IndexedDB connection & schema manager for TokoScale local persistence.
 // Stores:
 // - users:      { id, username, email, passwordHash, passwordSalt, createdAt, updatedAt }
@@ -217,48 +219,56 @@ export function buildUserDataKey(userId: string, dataType: string): string {
   return `${userId}:${dataType}`;
 }
 
+async function assertCurrentUser(userId: string) {
+  if (!userId) throw new Error('Sesi pengguna tidak valid.');
+  const { data: { user }, error } = await supabase.auth.getUser();
+  if (error || !user || user.id !== userId) {
+    throw new Error('Akses ditolak. Silakan masuk kembali.');
+  }
+}
+
 export async function getUserData<T>(userId: string, dataType: string): Promise<T | null> {
-  if (!userId) {
-    throw new Error('Sesi pengguna tidak valid.');
-  }
-  const rec = await getRecord<StoredUserDataRecord<T>>(STORE_USER_DATA, buildUserDataKey(userId, dataType));
-  if (!rec || rec.userId !== userId) {
-    return null;
-  }
-  return rec.data;
+  await assertCurrentUser(userId);
+  const { data, error } = await supabase
+    .from('user_data')
+    .select('data')
+    .eq('user_id', userId)
+    .eq('data_type', dataType)
+    .maybeSingle();
+  if (error) throw new Error('Gagal memuat data bisnis dari Supabase.');
+  return (data?.data as T | undefined) ?? null;
 }
 
 export async function setUserData<T>(userId: string, dataType: string, data: T): Promise<T> {
-  if (!userId) {
-    throw new Error('Sesi pengguna tidak valid.');
-  }
-  const id = buildUserDataKey(userId, dataType);
-  const existing = await getRecord<StoredUserDataRecord<T>>(STORE_USER_DATA, id);
-  const now = new Date().toISOString();
-  const record: StoredUserDataRecord<T> = {
-    id,
-    userId,
-    dataType,
-    data,
-    createdAt: existing?.createdAt || now,
-    updatedAt: now,
-  };
-  await putRecord(STORE_USER_DATA, record);
+  await assertCurrentUser(userId);
+  const { error } = await supabase.from('user_data').upsert(
+    { user_id: userId, data_type: dataType, data, updated_at: new Date().toISOString() },
+    { onConflict: 'user_id,data_type' }
+  );
+  if (error) throw new Error('Gagal menyimpan data bisnis ke Supabase.');
   return data;
 }
 
 export async function getAllUserDataForUser(
   userId: string
 ): Promise<Map<string, StoredUserDataRecord<any>>> {
-  if (!userId) {
-    throw new Error('Sesi pengguna tidak valid.');
-  }
-  const rows = await getAllByIndex<StoredUserDataRecord<any>>(STORE_USER_DATA, 'by_userId', userId);
+  await assertCurrentUser(userId);
+  const { data, error } = await supabase
+    .from('user_data')
+    .select('user_id,data_type,data,created_at,updated_at')
+    .eq('user_id', userId);
+  if (error) throw new Error('Gagal memuat data bisnis dari Supabase.');
   const map = new Map<string, StoredUserDataRecord<any>>();
-  for (const row of rows) {
-    // Defense-in-depth strict userId filter
-    if (row.userId === userId) {
-      map.set(row.dataType, row);
+  for (const row of data ?? []) {
+    if (row.user_id === userId) {
+      map.set(row.data_type, {
+        id: `${userId}:${row.data_type}`,
+        userId,
+        dataType: row.data_type,
+        data: row.data,
+        createdAt: row.created_at,
+        updatedAt: row.updated_at,
+      });
     }
   }
   return map;

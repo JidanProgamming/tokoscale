@@ -252,8 +252,8 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       setPayables(snap.payables);
       setNotifications(snap.notifications);
     } catch (err: any) {
-      console.error('Failed to load IndexedDB workspace:', err);
-      setError(err.message || 'Gagal memuat data bisnis dari penyimpanan lokal.');
+      console.error('Failed to load Supabase workspace:', err);
+      setError(err.message || 'Gagal memuat data bisnis dari akun Anda.');
     } finally {
       setLoading(false);
     }

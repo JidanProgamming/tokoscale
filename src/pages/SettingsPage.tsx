@@ -590,8 +590,8 @@ export function SettingsPage() {
                   {clearSavedKey
                     ? 'API Key tersimpan akan dihapus saat Anda menekan Simpan Pengaturan.'
                     : hasSavedKey
-                    ? `API Key tersimpan di penyimpanan lokal browser (${savedProviderKeyMasked}). Kosongkan jika tidak ingin mengubah.`
-                    : 'API Key disimpan lokal di browser untuk akun dan provider ini.'}
+                    ? `API Key tersimpan pada data akun Anda (${savedProviderKeyMasked}). Kosongkan jika tidak ingin mengubah.`
+                    : 'API Key akan disimpan bersama data akun Anda.'}
                 </p>
               )}
             </div>
